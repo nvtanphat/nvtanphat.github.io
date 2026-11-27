@@ -482,6 +482,7 @@ html.cs-lock{overflow:hidden}
 .cs-next i{font-style:normal;font-size:calc(26*var(--t));transition:transform .35s var(--ease)}
 .cs-next:hover i{transform:translateX(6px)}
 
+.hs-pager{display:none}
 @media (max-width: 860px){
   .hs{--u: var(--U); --t: 1.32px; height:auto!important;margin-top:28px}
   .hs-sticky{position:relative;height:auto;width:100%;margin-left:0;padding-top:0;display:block}
@@ -490,12 +491,20 @@ html.cs-lock{overflow:hidden}
   .hs-rail::-webkit-scrollbar{display:none}
   .hs-tab{flex:none;white-space:nowrap;font-size:12px;padding:5px 10px}
   .hs-hint,.hs-line{display:none}
-  .hs-view{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .hs-view{overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .hs-view::-webkit-scrollbar{display:none}
-  .hs-track{width:100%;transform:none!important;padding:6px 0 16px;gap:16px}
-  .hs-panel{flex:0 0 100%;width:100%;min-width:0;display:flex;flex-direction:column;scroll-snap-align:start}
+  .hs-track{width:100%;transform:none!important;padding:6px 0 12px;gap:16px}
+  .hs-panel{flex:0 0 100%;width:100%;min-width:0;display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always}
   .hs-num{display:none}
-  .hs-end{flex:0 0 85%;width:85%;scroll-snap-align:start}
+  .hs-end{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always}
+  .hs-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}
+  .hs-pbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:500 14px var(--sans);cursor:pointer;transition:opacity .2s,border-color .2s}
+  .hs-pbtn:disabled{opacity:.35;cursor:default}
+  .hs-pbtn:not(:disabled):active{border-color:var(--accent);color:var(--accent)}
+  .hs-pdots{display:flex;align-items:center;gap:8px}
+  .hs-pdot{width:7px;height:7px;border-radius:99px;border:0;padding:0;background:var(--line2);cursor:pointer;transition:width .25s var(--ease),background .25s}
+  .hs-pdot.is-on{width:20px;background:var(--accent)}
+  .hs-pnote{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
   .vis-cta{display:none}
   .cs{overflow-x:hidden}
   .cs-in{width:100%;padding:0 16px}
@@ -1159,6 +1168,17 @@ footer b{font-family:var(--serif);font-size:calc(14*var(--t));font-weight:600;le
         </div>
       </div>
     </div>
+    <div class="hs-pager" aria-label="Project slide controls">
+      <button class="hs-pbtn" data-dir="-1" aria-label="Previous project" disabled>←</button>
+      <div class="hs-pdots">
+        <button class="hs-pdot is-on" data-s="0" aria-label="Project 1"></button>
+        <button class="hs-pdot" data-s="1" aria-label="Project 2"></button>
+        <button class="hs-pdot" data-s="2" aria-label="Project 3"></button>
+        <button class="hs-pdot" data-s="3" aria-label="More work"></button>
+        <span class="hs-pnote">Swipe</span>
+      </div>
+      <button class="hs-pbtn" data-dir="1" aria-label="Next project">→</button>
+    </div>
   </div>
 </section>
 
@@ -1385,8 +1405,17 @@ footer b{font-family:var(--serif);font-size:calc(14*var(--t));font-weight:600;le
     });
     update();
   };
-  const rail = $('.hs-rail');
+  const rail = $('.hs-rail'), pdots = $$('.hs-pdot'), pprev = $('.hs-pbtn[data-dir="-1"]'), pnext = $('.hs-pbtn[data-dir="1"]');
+  let curActive = -1, curSlide = 0;
+  const setPager = s => {
+    curSlide = s;
+    pdots.forEach((d, k) => d.classList.toggle('is-on', k === s));
+    if (pprev) pprev.disabled = s <= 0;
+    if (pnext) pnext.disabled = s >= slides.length - 1;
+  };
   const setActive = i => {
+    if (i === curActive) return;
+    curActive = i;
     tabs.forEach((t, k) => t.classList.toggle('is-on', k === i));
     if (!desk.matches && rail && tabs[i]) rail.scrollTo({ left: tabs[i].offsetLeft - rail.clientWidth / 2 + tabs[i].offsetWidth / 2, behavior: RM ? 'auto' : 'smooth' });
   };
@@ -1417,10 +1446,18 @@ footer b{font-family:var(--serif);font-size:calc(14*var(--t));font-weight:600;le
     if (desk.matches) (window.pageTo || (y => scrollTo({ top: y, behavior: 'smooth' })))(top + Math.min(dist, Math.max(0, target)));
     else view.scrollTo({ left: target, behavior: RM ? 'auto' : 'smooth' });
   }));
+  const goSlide = s => {
+    const idx = Math.max(0, Math.min(slides.length - 1, s));
+    view.scrollTo({ left: slides[idx].offsetLeft - padL, behavior: RM ? 'auto' : 'smooth' });
+  };
+  pdots.forEach((d, k) => d.addEventListener('click', () => goSlide(k)));
+  if (pprev) pprev.addEventListener('click', () => goSlide(curSlide - 1));
+  if (pnext) pnext.addEventListener('click', () => goSlide(curSlide + 1));
   view.addEventListener('scroll', () => {
     if (desk.matches) return;
-    let a = 0; panels.forEach((pn, k) => { if (pn.offsetLeft - padL - view.scrollLeft < view.clientWidth * .5) a = k; });
-    setActive(a);
+    let s = 0; slides.forEach((sl, k) => { if (sl.offsetLeft - padL - view.scrollLeft < view.clientWidth * .5) s = k; });
+    setPager(s);
+    setActive(Math.min(panels.length - 1, s));
   }, { passive: true });
 
   /* ---------- case study data (from CV) ---------- */
