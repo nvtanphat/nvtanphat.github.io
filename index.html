@@ -491,14 +491,14 @@ html.cs-lock{overflow:hidden}
   .hs-rail::-webkit-scrollbar{display:none}
   .hs-tab{flex:none;white-space:nowrap;font-size:12px;padding:5px 10px}
   .hs-hint,.hs-line{display:none}
-  .hs-view{overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .hs-view{overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .hs-view::-webkit-scrollbar{display:none}
   .hs-track{width:100%;transform:none!important;padding:6px 0 12px;gap:16px}
   .hs-panel{flex:0 0 100%;width:100%;min-width:0;display:flex;flex-direction:column;scroll-snap-align:start;scroll-snap-stop:always}
   .hs-num{display:none}
   .hs-end{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always}
-  .hs-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding-top:8px;border-top:1px solid var(--line)}
-  .hs-pbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:500 14px var(--sans);cursor:pointer;transition:opacity .2s,border-color .2s}
+  .hs-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px;padding-top:8px;border-top:1px solid var(--line);touch-action:manipulation}
+  .hs-pbtn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:500 14px var(--sans);cursor:pointer;touch-action:manipulation;transition:opacity .2s,border-color .2s}
   .hs-pbtn:disabled{opacity:.35;cursor:default}
   .hs-pbtn:not(:disabled):active{border-color:var(--accent);color:var(--accent)}
   .hs-pdots{display:flex;align-items:center;gap:8px}
@@ -1406,18 +1406,23 @@ footer b{font-family:var(--serif);font-size:calc(14*var(--t));font-weight:600;le
     update();
   };
   const rail = $('.hs-rail'), pdots = $$('.hs-pdot'), pprev = $('.hs-pbtn[data-dir="-1"]'), pnext = $('.hs-pbtn[data-dir="1"]');
-  let curActive = -1, curSlide = 0;
+  let curActive = -1, curSlide = 0, railTimer = 0;
   const setPager = s => {
     curSlide = s;
     pdots.forEach((d, k) => d.classList.toggle('is-on', k === s));
     if (pprev) pprev.disabled = s <= 0;
     if (pnext) pnext.disabled = s >= slides.length - 1;
   };
-  const setActive = i => {
+  const syncRail = i => {
+    if (!desk.matches && rail && tabs[i]) rail.scrollTo({ left: tabs[i].offsetLeft - rail.clientWidth / 2 + tabs[i].offsetWidth / 2, behavior: RM ? 'auto' : 'smooth' });
+  };
+  const setActive = (i, deferRail = false) => {
     if (i === curActive) return;
     curActive = i;
     tabs.forEach((t, k) => t.classList.toggle('is-on', k === i));
-    if (!desk.matches && rail && tabs[i]) rail.scrollTo({ left: tabs[i].offsetLeft - rail.clientWidth / 2 + tabs[i].offsetWidth / 2, behavior: RM ? 'auto' : 'smooth' });
+    clearTimeout(railTimer);
+    if (deferRail) railTimer = setTimeout(() => syncRail(i), 140);
+    else syncRail(i);
   };
   const update = () => {
     ticking = false;
@@ -1457,7 +1462,7 @@ footer b{font-family:var(--serif);font-size:calc(14*var(--t));font-weight:600;le
     if (desk.matches) return;
     let s = 0; slides.forEach((sl, k) => { if (sl.offsetLeft - padL - view.scrollLeft < view.clientWidth * .5) s = k; });
     setPager(s);
-    setActive(Math.min(panels.length - 1, s));
+    setActive(Math.min(panels.length - 1, s), true);
   }, { passive: true });
 
   /* ---------- case study data (from CV) ---------- */
