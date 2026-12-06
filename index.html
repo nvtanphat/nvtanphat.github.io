@@ -1135,7 +1135,7 @@ footer b{font-family:var(--serif);font-size:calc(14*var(--t));font-weight:600;le
       <div class="abs panel" style="--x:212;--y:106;--w:98;--h:166;background:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:calc(10*var(--u))">
         <div><div style="font-size:calc(7.2*var(--u));font-family:var(--mono);color:var(--muted)">BENCHMARK</div><div style="font-size:calc(15*var(--u));font-weight:700;color:var(--accent);margin-top:calc(2*var(--u))">0.7911</div><div style="font-size:calc(7.5*var(--u));color:var(--ink2)">F1-Combined</div></div>
         <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(10.5*var(--u));font-weight:700">0.7090</div><div style="font-size:calc(7.3*var(--u));color:var(--ink2)">Linear SVM base</div></div>
-        <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(10*var(--u));font-weight:700">8 models</div><div style="font-size:calc(7.3*var(--u));color:var(--ink2)">incl. ViT5-LoRA</div></div>
+        <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(10*var(--u));font-weight:700">8 models</div><div style="font-size:calc(7.3*var(--u));color:var(--ink2)">PhoBERT + XLM-R</div></div>
         <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(8*var(--u));font-family:var(--mono);font-weight:600">SHA-256 split</div><div style="font-size:calc(7*var(--u));color:var(--ink2)">zero leakage</div></div>
       </div>
     </div>
@@ -1146,7 +1146,7 @@ footer b{font-family:var(--serif);font-size:calc(14*var(--t));font-weight:600;le
       <div class="built"><span class="lbl">What I built</span>
         <ul>
           <li>Custom Tiki crawler; co-annotated 13,412 reviews from 2,009 products for overall sentiment and six aspects.</li>
-          <li>Benchmarked eight models (incl. ViT5-LoRA) with duplicate-aware splits and explicit absent-aspect modeling.</li>
+          <li>Benchmarked eight models with duplicate-aware splits, validation-only threshold calibration, class-balanced focal loss, and joint-label sampling.</li>
           <li>DVC data pipelines, MLflow-compatible tracking and model registration, and GitHub Actions quality gates.</li>
         </ul>
       </div>
@@ -1570,15 +1570,15 @@ footer b{font-family:var(--serif);font-size:calc(14*var(--t));font-weight:600;le
         ['Safety evidence', ['Recorded <b>0 unauthorized financial actions</b> across 48 acceptance runs.', 'No cross-customer data leaks in <b>3 access-control tests</b>.']],
         ['CPU efficiency', ['Optimized <b>BGE-M3</b> CPU embeddings with <b>ONNX INT8</b>.', 'Reduced latency by <b>42.6%</b> (<b>47 → 27 ms</b>) and RAM by <b>35.6%</b> (<b>1.77 → 1.14 GB</b>), with vector Recall@4 unchanged at <b>0.881</b>.']]],
       stack: ['Python', 'LangGraph', 'Gemini', 'MCP', 'FastAPI', 'PostgreSQL', 'ONNX Runtime', 'React'] },
-    { slug: 'vietnamese-absa', repo: 'https://github.com/nvtanphat/tiki-book-review-absa', title: 'Vietnamese Aspect‑Based Sentiment Analysis (13K‑Review Dataset)', role: 'Team of 2', year: '2026',
+    { slug: 'vietnamese-absa', repo: 'https://github.com/nvtanphat/tiki-book-review-absa', title: 'Vietnamese Aspect‑Based Sentiment Analysis', role: 'Team of 2', year: '2026',
       lead: 'Overall and six-aspect sentiment for Vietnamese book reviews, built on original data: a custom Tiki crawler and 13,412 co-annotated reviews.',
       fig: 'FIG.03 — illustrative output: one sentiment label per aspect',
       metrics: [['0.7911', 'test F1-Combined'], ['0.7090', 'linear SVM'], ['13,412', 'annotated reviews'], ['8', 'models benchmarked']],
-      note: 'Best model: PhoBERT–XLM-R ensemble. Absent aspects are modeled explicitly.',
+      note: 'Best model: PhoBERT–XLM-R ensemble with class-balanced focal loss, joint-label sampling, and validation-only threshold calibration.',
       secs: [
         ['Original training data', ['Built a <b>custom Tiki crawler</b> and <b>co-annotated 13,412</b> Vietnamese book reviews from <b>2,009 products</b>.', 'Labels cover overall sentiment and <b>six aspects</b>.']],
-        ['Reliable model comparison', [['p', 'Duplicate texts across splits and inconsistent setups make scores unreliable.'], ['f', 'Benchmarked <b>eight models</b> (seven discriminative and <b>ViT5-LoRA</b>) with <b>duplicate-aware splits</b> and <b>validation-only model selection</b>.']]],
-        ['False-positive aspects', [['p', 'A model can predict aspects that a review never mentions.'], ['f', '<b>Modeled absent aspects explicitly</b>; a <b>PhoBERT–XLM-R ensemble</b> achieved <b>0.7911</b> test F1-Combined versus 0.7090 for linear SVM.']]],
+        ['Reliable model comparison', [['p', 'Duplicate texts across splits and threshold tuning on test data make scores unreliable.'], ['f', 'Benchmarked <b>eight models</b> using <b>duplicate-aware data splits</b> and <b>validation-only threshold calibration</b>.']]],
+        ['Class imbalance & aspect sparsity', [['p', 'Rare sentiment classes and sparse aspects degrade multi-label accuracy.'], ['f', 'Applied <b>class-balanced focal loss</b> and <b>joint-label sampling</b> to <b>PhoBERT and XLM-R</b>; their ensemble achieved <b>0.7911</b> test F1-Combined versus 0.7090 for linear SVM.']]],
         ['Reproducible pipelines & quality gates', ['Implemented <b>DVC data pipelines</b> and <b>MLflow-compatible</b> experiment tracking and model registration.', 'Added <b>GitHub Actions quality gates</b> for automated model release validation.']]],
       stack: ['Python', 'PyTorch', 'Transformers', 'Optuna', 'DVC', 'MLflow', 'ONNX Runtime', 'FastAPI', 'Next.js'] }
   ];
