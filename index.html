@@ -43,29 +43,29 @@ nav{height:calc(47*var(--u));display:flex;align-items:center;justify-content:spa
 .nav-links{display:flex;align-items:center;gap:0}
 .nav-links a{font-size:calc(12*var(--t));color:var(--ink2);margin-left:calc(35*var(--u))}
 .nav-links a:hover{color:var(--blue)}
-.btn{display:inline-flex;align-items:center;gap:calc(6*var(--u));font-weight:600;border-radius:calc(4*var(--u));white-space:nowrap}
+.btn{display:inline-flex;align-items:center;flex:none;gap:calc(6*var(--u));font-weight:600;border-radius:calc(4*var(--u));white-space:nowrap}
 .btn-navy{background:var(--navy);color:#fff!important}
 .btn-navy:hover{background:#000}
 .nav-links .btn{margin-left:calc(30*var(--u));padding:calc(6*var(--u)) calc(11*var(--u));font-size:calc(12*var(--t))}
 .btn svg{width:calc(11*var(--u));height:calc(11*var(--u))}
 
 /* HERO */
-.hero{position:relative;height:calc(265*var(--u));margin-top:calc(38*var(--u))}
+.hero{position:relative;min-height:calc(265*var(--u));height:auto;padding-bottom:calc(24*var(--u));margin-top:calc(38*var(--u))}
 .hero-left{position:relative;z-index:2;width:calc(400*var(--u));padding-left:calc(5*var(--u))}
 .eyebrow{display:flex;align-items:center;gap:calc(7*var(--u));color:var(--blue);font-size:calc(11.5*var(--t));font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .eb-line{width:calc(18*var(--u));height:1.5px;background:var(--blue)}
 .hero h1{font-family:var(--serif);font-weight:700;font-size:calc(33*var(--t));line-height:1.06;letter-spacing:-.015em;margin-top:calc(13*var(--u))}
 .hero h1 em{font-style:normal;color:var(--blue)}
-.lead{font-size:calc(12.5*var(--t));line-height:1.45;color:var(--ink2);margin-top:calc(14*var(--u));width:calc(350*var(--u))}
-.hero-cta{display:flex;align-items:center;margin-top:calc(17*var(--u))}
+.lead{font-size:calc(12.5*var(--t));line-height:1.45;color:var(--ink2);margin-top:calc(14*var(--u));width:calc(380*var(--u));max-width:100%}
+.hero-cta{display:flex;align-items:center;flex-wrap:wrap;row-gap:calc(10*var(--u));margin-top:calc(17*var(--u))}
 .hero-cta .btn-navy{height:calc(30*var(--u));padding:0 calc(15*var(--u));font-size:calc(12.5*var(--t));border-radius:calc(4*var(--u))}
 .hero-cta .btn-navy svg{width:calc(13*var(--u));height:calc(13*var(--u))}
-.ext{display:inline-flex;align-items:center;gap:calc(7*var(--u));font-size:calc(12.5*var(--t));font-weight:600;color:var(--ink)}
+.ext{display:inline-flex;align-items:center;flex:none;white-space:nowrap;gap:calc(7*var(--u));font-size:calc(12.5*var(--t));font-weight:600;color:var(--ink)}
 .ext:hover{color:var(--blue)}
 .ext .logo{width:calc(19*var(--u));height:calc(19*var(--u))}
 .ext .arr{width:calc(10*var(--u));height:calc(10*var(--u));color:var(--ink2)}
-.cta-sep{width:1px;height:calc(22*var(--u));background:var(--line);margin:0 calc(22*var(--u))}
-.hero-cta .btn-navy{margin-right:calc(32*var(--u))}
+.cta-sep{width:1px;height:calc(22*var(--u));background:var(--line);margin:0 calc(16*var(--u))}
+.hero-cta .btn-navy{margin-right:calc(24*var(--u))}
 .hero-art{position:absolute;left:calc(316*var(--u));top:calc(-4*var(--u));width:calc(180*var(--u));height:calc(200*var(--u));z-index:1}
 .photo-wrap{position:absolute;left:calc(475*var(--u));top:0;width:calc(198*var(--u));height:calc(252*var(--u))}
 .photo-back{position:absolute;left:calc(28*var(--u));top:calc(32*var(--u));width:calc(170*var(--u));height:calc(220*var(--u));border-radius:calc(12*var(--u));background:#e3dccd}
