@@ -780,6 +780,31 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
 .cs-next small{color:#a99f8c;letter-spacing:.18em}
 .cs-count b{color:var(--accent)}
 
+/* quick message modal */
+.qm{position:fixed;inset:0;z-index:260;background:rgba(15,23,42,.45);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.qm.open{opacity:1;visibility:visible}
+.qm-card{width:100%;max-width:460px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 24px 54px -20px rgba(15,23,42,.3);transform:translateY(8px);transition:transform .25s var(--ease)}
+.qm.open .qm-card{transform:none}
+.qm-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.qm-head h3{font-size:19px;font-weight:700;color:var(--ink);letter-spacing:-.015em}
+.qm-head p{font-size:13px;color:var(--ink2);margin-top:3px}
+.qm-x{background:none;border:1px solid var(--line);border-radius:8px;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);cursor:pointer;font-size:16px;flex:none}
+.qm-x:hover{border-color:var(--accent);color:var(--accent)}
+.qm-form{display:flex;flex-direction:column;gap:12px}
+.qm-form label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.qm-form input,.qm-form textarea{width:100%;font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line2);border-radius:8px;padding:9px 12px;outline:none;transition:border-color .15s,background .15s}
+.qm-form input:focus,.qm-form textarea:focus{border-color:var(--accent);background:#fff}
+.qm-form textarea{min-height:105px;resize:vertical}
+.qm-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;flex-wrap:wrap}
+.qm-copy{background:none;border:1px solid var(--line);border-radius:8px;padding:7px 11px;font:500 12px var(--mono);color:var(--ink2);cursor:pointer;transition:border-color .15s,color .15s}
+.qm-copy:hover{border-color:var(--accent);color:var(--accent)}
+.qm-send{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;font:600 13.5px var(--sans);cursor:pointer;transition:background .15s,opacity .15s}
+.qm-send:hover{background:#1d4ed8}
+.qm-send:disabled{opacity:.65;cursor:wait}
+.qm-status{font-size:13px;line-height:1.45;padding:10px 12px;border-radius:8px;display:none}
+.qm-status.ok{display:block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+.qm-status.err{display:block;background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+
 /* PHONE / SMALL TABLET */
 @media (max-width: 860px){
   :root{--u: calc(min(100vw - 32px, 600px) / 330); --t: 1.32px; --U: calc(min(100vw - 32px, 600px) / 330)}
@@ -1216,7 +1241,8 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
     <p>I'm open to new roles and collaboration opportunities <br>in AI/ML, LLM agents, and applied AI development.</p>
   </div>
   <div class="acts">
-    <a class="btn btn-navy" href="mailto:nvtanphat69@gmail.com"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>nvtanphat69@gmail.com</a>
+    <button type="button" class="btn btn-navy" id="open-msg"><svg class="ic" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Quick message</button>
+    <a class="btn btn-out" href="mailto:nvtanphat69@gmail.com"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>nvtanphat69@gmail.com</a>
     <a class="btn btn-out" href="https://github.com/nvtanphat" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> GitHub <svg class="ic arr" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     <a class="btn btn-out" href="https://linkedin.com/in/nvtanphat" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#171614"/><circle cx="7" cy="7" r="1.9" fill="#fff"/><rect x="5.3" y="10" width="3.4" height="9" fill="#fff"/><path d="M11 10h3.2v1.4c.5-.9 1.7-1.7 3.3-1.7 3 0 3.5 2 3.5 4.5V19h-3.4v-4.2c0-1.1 0-2.4-1.5-2.4s-1.7 1.1-1.7 2.3V19H11z" fill="#fff"/></svg> LinkedIn <svg class="ic arr" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </div>
@@ -1807,6 +1833,86 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
     dots.forEach((d, i) => d.classList.toggle('on', i === a));
   };
   addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+})();
+</script>
+
+<!-- ================= QUICK MESSAGE MODAL ================= -->
+<div class="qm" id="qm" role="dialog" aria-modal="true" aria-labelledby="qm-title" aria-hidden="true">
+  <div class="qm-card">
+    <div class="qm-head">
+      <div>
+        <h3 id="qm-title">Send a quick message</h3>
+        <p>Goes directly to nvtanphat69@gmail.com</p>
+      </div>
+      <button type="button" class="qm-x" id="qm-close" aria-label="Close">✕</button>
+    </div>
+    <form class="qm-form" id="qm-form">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+      <label>Your name<input type="text" name="name" required placeholder="Recruiter / Collaborator"></label>
+      <label>Your email<input type="email" name="email" required placeholder="you@company.com"></label>
+      <label>Message<textarea name="message" required placeholder="Hi Phat, I'd like to connect about..."></textarea></label>
+      <div class="qm-status" id="qm-status"></div>
+      <div class="qm-foot">
+        <button type="button" class="qm-copy" id="qm-copy">Copy email</button>
+        <button type="submit" class="qm-send" id="qm-send">Send message →</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+(() => {
+  const qm = document.getElementById('qm'), openBtn = document.getElementById('open-msg'), closeBtn = document.getElementById('qm-close');
+  const form = document.getElementById('qm-form'), status = document.getElementById('qm-status'), sendBtn = document.getElementById('qm-send'), copyBtn = document.getElementById('qm-copy');
+  if (!qm || !openBtn) return;
+  const setOpen = on => {
+    qm.classList.toggle('open', on);
+    qm.setAttribute('aria-hidden', on ? 'false' : 'true');
+    document.documentElement.classList.toggle('cs-lock', on);
+    if (on) setTimeout(() => form.elements.name.focus(), 60);
+  };
+  openBtn.addEventListener('click', () => setOpen(true));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  qm.addEventListener('click', e => { if (e.target === qm) setOpen(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && qm.classList.contains('open')) setOpen(false); });
+
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('nvtanphat69@gmail.com');
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 2000);
+    } catch {
+      location.href = 'mailto:nvtanphat69@gmail.com';
+    }
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (form.elements._honey.value) return;
+    status.className = 'qm-status'; status.textContent = '';
+    sendBtn.disabled = true; sendBtn.textContent = 'Sending...';
+    const data = {
+      name: form.elements.name.value.trim(),
+      email: form.elements.email.value.trim(),
+      message: form.elements.message.value.trim(),
+      _subject: 'Portfolio Quick Message from ' + form.elements.name.value.trim()
+    };
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/nvtanphat69@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error('Request failed');
+      status.className = 'qm-status ok';
+      status.textContent = 'Message sent ✓ Thank you — I will get back to you soon.';
+      form.reset();
+    } catch {
+      status.className = 'qm-status err';
+      status.innerHTML = 'Could not send directly. Please email <a href="mailto:nvtanphat69@gmail.com" style="text-decoration:underline;font-weight:600">nvtanphat69@gmail.com</a>.';
+    } finally {
+      sendBtn.disabled = false; sendBtn.textContent = 'Send message →';
+    }
+  });
 })();
 </script>
 </body>
