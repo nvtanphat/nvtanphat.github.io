@@ -38,34 +38,33 @@ svg{display:block;flex:none}
 .serif{font-family:var(--serif);font-weight:700;letter-spacing:-.01em}
 
 /* NAV */
-nav{height:calc(47*var(--u));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:0 calc(5*var(--u))}
-.brand{font-family:var(--serif);font-weight:700;font-size:calc(17*var(--t))}
-.nav-links{display:flex;align-items:center;gap:0}
-.nav-links a{font-size:calc(12*var(--t));color:var(--ink2);margin-left:calc(35*var(--u))}
+nav{height:calc(47*var(--u));display:flex;align-items:center;justify-content:space-between;gap:calc(16*var(--u));border-bottom:1px solid var(--line);padding:0 calc(5*var(--u))}
+.brand{font-family:var(--serif);font-weight:700;font-size:calc(16*var(--t));white-space:nowrap;flex:none}
+.nav-links{display:flex;align-items:center;gap:0;flex-wrap:nowrap}
+.nav-links a{font-size:calc(11.5*var(--t));color:var(--ink2);margin-left:calc(22*var(--u));white-space:nowrap}
 .nav-links a:hover{color:var(--blue)}
 .btn{display:inline-flex;align-items:center;flex:none;gap:calc(6*var(--u));font-weight:600;border-radius:calc(4*var(--u));white-space:nowrap}
 .btn-navy{background:var(--navy);color:#fff!important}
 .btn-navy:hover{background:#000}
-.nav-links .btn{margin-left:calc(30*var(--u));padding:calc(6*var(--u)) calc(11*var(--u));font-size:calc(12*var(--t))}
+.nav-links .btn{margin-left:calc(20*var(--u));padding:calc(6*var(--u)) calc(11*var(--u));font-size:calc(11.5*var(--t))}
 .btn svg{width:calc(11*var(--u));height:calc(11*var(--u))}
 
 /* HERO */
-.hero{position:relative;min-height:calc(265*var(--u));height:auto;padding-bottom:calc(24*var(--u));margin-top:calc(38*var(--u))}
+.hero{position:relative;min-height:calc(252*var(--u));height:auto;padding-bottom:calc(18*var(--u));margin-top:calc(26*var(--u))}
 .hero-left{position:relative;z-index:2;width:calc(400*var(--u));padding-left:calc(5*var(--u))}
 .eyebrow{display:flex;align-items:center;gap:calc(7*var(--u));color:var(--blue);font-size:calc(11.5*var(--t));font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .eb-line{width:calc(18*var(--u));height:1.5px;background:var(--blue)}
 .hero h1{font-family:var(--serif);font-weight:700;font-size:calc(33*var(--t));line-height:1.06;letter-spacing:-.015em;margin-top:calc(13*var(--u))}
 .hero h1 em{font-style:normal;color:var(--blue)}
 .lead{font-size:calc(12.5*var(--t));line-height:1.45;color:var(--ink2);margin-top:calc(14*var(--u));width:calc(380*var(--u));max-width:100%}
-.hero-cta{display:flex;align-items:center;flex-wrap:wrap;row-gap:calc(10*var(--u));margin-top:calc(17*var(--u))}
-.hero-cta .btn-navy{height:calc(30*var(--u));padding:0 calc(15*var(--u));font-size:calc(12.5*var(--t));border-radius:calc(4*var(--u))}
+.hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:calc(10*var(--u)) calc(12*var(--u));margin-top:calc(17*var(--u));width:max-content;max-width:calc(455*var(--u))}
+.hero-cta .btn-navy{height:calc(30*var(--u));padding:0 calc(13*var(--u));font-size:calc(12.5*var(--t));border-radius:calc(4*var(--u));margin-right:0}
 .hero-cta .btn-navy svg{width:calc(13*var(--u));height:calc(13*var(--u))}
-.ext{display:inline-flex;align-items:center;flex:none;white-space:nowrap;gap:calc(7*var(--u));font-size:calc(12.5*var(--t));font-weight:600;color:var(--ink)}
+.ext{display:inline-flex;align-items:center;flex:none;white-space:nowrap;gap:calc(5*var(--u));font-size:calc(11.5*var(--t));font-weight:600;color:var(--ink)}
 .ext:hover{color:var(--blue)}
-.ext .logo{width:calc(19*var(--u));height:calc(19*var(--u))}
-.ext .arr{width:calc(10*var(--u));height:calc(10*var(--u));color:var(--ink2)}
-.cta-sep{width:1px;height:calc(22*var(--u));background:var(--line);margin:0 calc(16*var(--u))}
-.hero-cta .btn-navy{margin-right:calc(24*var(--u))}
+.ext .logo{width:calc(16*var(--u));height:calc(16*var(--u))}
+.ext .arr{width:calc(9*var(--u));height:calc(9*var(--u));color:var(--ink2)}
+.cta-sep{width:1px;height:calc(16*var(--u));background:var(--line);margin:0 calc(2*var(--u))}
 .hero-art{position:absolute;left:calc(316*var(--u));top:calc(-4*var(--u));width:calc(180*var(--u));height:calc(200*var(--u));z-index:1}
 .photo-wrap{position:absolute;left:calc(475*var(--u));top:0;width:calc(198*var(--u));height:calc(252*var(--u))}
 .photo-back{position:absolute;left:calc(28*var(--u));top:calc(32*var(--u));width:calc(170*var(--u));height:calc(220*var(--u));border-radius:calc(12*var(--u));background:#e3dccd}
@@ -957,7 +956,7 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
     <p class="lead" data-r style="--d:450">Final-year AI student with hands-on experience in machine learning, deep learning, and AI system development. Interested in applied AI research and building reliable, scalable solutions to real-world problems.</p>
     <div class="hero-cta" data-r style="--d:600">
       <a class="btn btn-navy" href="#work"><span>Explore projects</span><svg class="ic" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-out" href="NguyenVanTanPhat_CV_AI_Engineer_Intern.pdf" target="_blank" rel="noopener" style="height:calc(32*var(--u));padding:0 1.2em;font-size:calc(9.5*var(--t));letter-spacing:.1em;text-transform:uppercase;margin-right:calc(18*var(--u))">CV (PDF)</a>
+      <a class="btn btn-out" href="NguyenVanTanPhat_CV_AI_Engineer_Intern.pdf" target="_blank" rel="noopener" style="height:calc(32*var(--u));padding:0 1em;font-size:calc(9.5*var(--t));letter-spacing:.1em;text-transform:uppercase">CV (PDF)</a>
       <a class="ext" href="https://github.com/nvtanphat" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> GitHub <svg class="ic arr" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <span class="cta-sep"></span>
       <a class="ext" href="https://linkedin.com/in/nvtanphat" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="3" fill="#171614"/><circle cx="7" cy="7" r="1.9" fill="#fff"/><rect x="5.3" y="10" width="3.4" height="9" fill="#fff"/><path d="M11 10h3.2v1.4c.5-.9 1.7-1.7 3.3-1.7 3 0 3.5 2 3.5 4.5V19h-3.4v-4.2c0-1.1 0-2.4-1.5-2.4s-1.7 1.1-1.7 2.3V19H11z" fill="#fff"/></svg> LinkedIn <svg class="ic arr" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
