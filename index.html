@@ -374,11 +374,11 @@ nav.stuck::before{box-shadow:0 8px 24px -18px rgba(23,22,20,.35)}
 html{scroll-snap-type:y proximity}
 .hs-snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
 .hs{position:relative;margin-top:calc(22*var(--u));
-  --u: min(var(--U), calc((100vh - 47*var(--U) - 36px) / 445)); --t: var(--u)}
+  --u: min(var(--U), calc((100vh - 64*var(--U) - 24px) / 495)); --t: var(--u)}
 .hs-sticky{position:sticky;top:0;height:100vh;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;
-  display:flex;flex-direction:column;justify-content:center;padding-top:calc(47*var(--U))}
+  display:flex;flex-direction:column;justify-content:center;padding:calc(58*var(--U)) 0 calc(14*var(--U))}
 .hs-wrap{width:calc(674*var(--U));margin:0 auto}
-.hs-rail{position:relative;display:flex;align-items:center;gap:calc(6*var(--u));margin-top:calc(16*var(--u));padding:0 calc(5*var(--u)) calc(10*var(--u))}
+.hs-rail{position:relative;display:flex;align-items:center;gap:calc(6*var(--u));margin-top:calc(12*var(--u));padding:0 calc(5*var(--u)) calc(8*var(--u))}
 .hs-tab{display:inline-flex;align-items:center;gap:calc(7*var(--u));background:none;border:1px solid transparent;border-radius:99px;padding:calc(4*var(--u)) calc(11*var(--u)) calc(4*var(--u)) calc(9*var(--u));font:500 calc(10.5*var(--t)) var(--sans);color:var(--muted);cursor:pointer;transition:color .3s,border-color .3s,background .3s}
 .hs-tab span{font-family:var(--mono);font-size:calc(9*var(--t));color:inherit}
 .hs-tab:hover{color:var(--ink)}
@@ -390,7 +390,7 @@ html{scroll-snap-type:y proximity}
 .hs.moved .hs-hint{opacity:0}
 .hs-line{position:absolute;left:calc(5*var(--u));right:calc(5*var(--u));bottom:0;height:1px;background:var(--line)}
 .hs-fill{height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
-.hs-view{margin-top:calc(22*var(--u))}
+.hs-view{margin-top:calc(14*var(--u))}
 .hs-track{position:relative;display:flex;align-items:flex-start;gap:calc(40*var(--u));width:max-content;
   padding:calc(6*var(--u)) calc(50vw - 337*var(--U)) calc(10*var(--u));will-change:transform}
 .hs-panel{position:relative;flex:none;width:calc(674*var(--u));padding:0!important;border:0!important}
