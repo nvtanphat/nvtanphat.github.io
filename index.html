@@ -780,6 +780,44 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
 .cs-next small{color:#a99f8c;letter-spacing:.18em}
 .cs-count b{color:var(--accent)}
 
+/* archive modal (All Projects) */
+.arc-btn{margin-left:auto;background:none;border:1px solid var(--line2);border-radius:999px;padding:calc(3*var(--u)) calc(10*var(--u));font:600 calc(9*var(--t)) var(--sans);color:var(--accent);cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
+.arc-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.arc{position:fixed;inset:0;z-index:240;background:rgba(15,23,42,.45);backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:calc(28*var(--u)) 16px;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.arc.open{opacity:1;visibility:visible}
+.arc-panel{width:100%;max-width:920px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 24px 60px -24px rgba(15,23,42,.3);transform:translateY(10px);transition:transform .25s var(--ease)}
+.arc.open .arc-panel{transform:none}
+.arc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.arc-head h3{font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.arc-head p{font-size:13.5px;color:var(--ink2);margin-top:4px}
+.arc-x{background:#fff;border:1px solid var(--line);border-radius:8px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;color:var(--ink2);cursor:pointer;font-size:16px;flex:none}
+.arc-x:hover{border-color:var(--accent);color:var(--accent)}
+.arc-filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 20px}
+.arc-f{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 14px;font:600 12.5px var(--sans);color:var(--ink2);cursor:pointer;transition:all .15s}
+.arc-f:hover{border-color:var(--accent);color:var(--accent)}
+.arc-f.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.arc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.arc-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .2s}
+.arc-card:hover{border-color:var(--line2);background:#fff;box-shadow:0 10px 24px -18px rgba(15,23,42,.2)}
+.arc-meta{display:flex;align-items:center;gap:8px;font:500 11.5px var(--mono);color:var(--muted)}
+.arc-badge{padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:600 10.5px var(--sans);border:1px solid #bfdbfe}
+.arc-card h4{font-size:16px;font-weight:700;letter-spacing:-.015em;color:var(--ink);line-height:1.3}
+.arc-card p{font-size:13px;line-height:1.5;color:var(--ink2)}
+.arc-metrics{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.arc-metrics span{font:600 11.5px var(--mono);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.arc-tags{display:flex;flex-wrap:wrap;gap:6px}
+.arc-tags span{font-size:11px;font-weight:500;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.arc-acts{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.arc-acts button{background:none;border:0;padding:0;font:600 12.5px var(--sans);color:var(--accent);cursor:pointer}
+.arc-acts button:hover{text-decoration:underline}
+.arc-acts a{font:600 12.5px var(--sans);color:var(--ink2)}
+.arc-acts a:hover{color:var(--accent)}
+@media (max-width: 720px){
+  .arc-grid{grid-template-columns:1fr}
+  .arc-panel{padding:20px}
+  .arc-btn{margin-left:0}
+}
+
 /* PHONE / SMALL TABLET */
 @media (max-width: 860px){
   :root{--u: calc(min(100vw - 32px, 600px) / 330); --t: 1.32px; --U: calc(min(100vw - 32px, 600px) / 330)}
@@ -846,7 +884,7 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
     <a href="#work">Work</a>
     <a href="#research">Research</a>
     <a href="#about">About</a>
-    <a href="NguyenVanTanPhat_CV.pdf" target="_blank" rel="noopener">CV</a>
+    <a href="NguyenVanTanPhat_CV_AI_Engineer_Intern.pdf" target="_blank" rel="noopener">CV</a>
     <a class="btn btn-navy" href="#contact">Contact <svg class="ic" viewBox="0 0 24 24" style="stroke-width:2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </nav>
@@ -935,13 +973,14 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
     <div class="hs-wrap">
   <div class="sec-head" data-r>
     <h2>Selected Work<sup class="cnt">03</sup></h2>
-    <p class="aside">Three end-to-end projects applying NLP, LLM agents, and retrieval systems to real-world problems.</p>
+    <p class="aside">Three featured systems across GraphRAG, multimodal AI, and safe agents. <button type="button" class="case-link" data-archive style="margin-left:6px;display:inline-flex">All projects (04) <span>→</span></button></p>
   </div>
       <div class="hs-rail" data-r style="--d:120">
         <button class="hs-tab is-on" data-i="0"><span>01</span>OCOP Legal GraphRAG</button>
         <button class="hs-tab" data-i="1"><span>02</span>Support Agent</button>
-        <button class="hs-tab" data-i="2"><span>03</span>Sentiment Analysis</button>
-        <span class="hs-hint">Scroll <i>→</i></span>
+        <button class="hs-tab" data-i="2"><span>03</span>VietMedia Search</button>
+        <button type="button" class="arc-btn" data-archive>All projects (04) →</button>
+        <span class="hs-hint" style="margin-left:10px">Scroll <i>→</i></span>
         <div class="hs-line"><div class="hs-fill"></div></div>
       </div>
     </div>
@@ -1065,78 +1104,81 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
     </div>
   </article>
 
-  <!-- Project 3 -->
-  <article class="proj hs-panel" data-case="2">
-    <div class="vis" data-r style="height:calc(286*var(--u))"><span class="vis-cta" aria-hidden="true">View<br>case</span><div class="shot-wrap"><div class="shot-frame" style="--z:1.5;--ox:5%;--oy:38%"><div class="shot-bar"><i></i><i></i><i></i><span>Vietnamese ABSA</span></div><div class="shot-view"><img data-base="project-3" alt="Screenshot of Vietnamese ABSA"></div><span class="shot-hint"><b class="h-idle">▶ Hover to play demo</b><b class="h-touch">▶ Tap for demo</b><b class="h-play">● Playing · six-aspect result</b></span></div></div><div class="vt"><button class="on" data-v="shot">Demo</button><button data-v="arch">Architecture</button></div>
-      <svg class="wires" viewBox="0 0 320 286">
-        <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 9 5 0 9z" fill="#4a4743"/></marker></defs>
-        <path d="M74 64H84" marker-end="url(#a3)"/><path d="M152 64H162" marker-end="url(#a3)"/><path d="M238 64H248" marker-end="url(#a3)"/>
-        <g class="pk"><circle r="2.4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M42 64H280"/></circle></g>
+  <!-- Project 3 (Featured): VietMedia Search -->
+  <article class="proj hs-panel" data-case="3">
+    <div class="vis" data-r style="height:calc(290*var(--u))"><span class="vis-cta" aria-hidden="true">View<br>case</span><div class="shot-wrap"><div class="shot-frame" style="--z:1.4;--ox:10%;--oy:25%"><div class="shot-bar"><i></i><i></i><i></i><span>VietMedia Search</span></div><div class="shot-view"><img data-base="project-4" alt="Screenshot of VietMedia Search"></div><span class="shot-hint"><b class="h-idle">▶ Hover to play demo</b><b class="h-touch">▶ Tap for demo</b><b class="h-play">● Playing · multimodal search + QA</b></span></div></div><div class="vt"><button class="on" data-v="shot">Demo</button><button data-v="arch">Architecture</button></div>
+      <svg class="wires" viewBox="0 0 320 290">
+        <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 9 5 0 9z" fill="#4a4743"/></marker></defs>
+        <path d="M68 114H78V64H88" marker-end="url(#a4)"/><path d="M68 114H78V146H88" marker-end="url(#a4)"/>
+        <path d="M188 64H196V114H204" marker-end="url(#a4)"/><path d="M188 146H196V114H204" marker-end="url(#a4)"/>
+        <path d="M254 114H264" marker-end="url(#a4)"/>
+        <g class="pk">
+          <circle r="2.3"><animateMotion dur="2.2s" repeatCount="indefinite" path="M68 114H78V64H88"/></circle>
+          <circle r="2.3"><animateMotion dur="2.2s" begin=".25s" repeatCount="indefinite" path="M68 114H78V146H88"/></circle>
+          <circle r="2.3"><animateMotion dur="2.2s" begin=".9s" repeatCount="indefinite" path="M188 64H196V114H204"/></circle>
+          <circle r="2.3"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M188 146H196V114H204"/></circle>
+          <circle r="2.3"><animateMotion dur="1.4s" begin="1.4s" repeatCount="indefinite" path="M254 114H264"/></circle>
+        </g>
       </svg>
-      <div class="abs fig" style="--x:10;--y:11;--w:182;--h:12">FIG.03 — DATA → ABSA_CORE → ENSEMBLE</div>
-      <div class="abs node lit" style="--x:10;--y:34;--w:64;--h:60;--ld:0s">
-        <svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        Tiki Data<small style="font-size:calc(6.9*var(--u));line-height:1.15">13,412 reviews<br>2,009 books</small>
+      <div class="abs fig" style="--x:10;--y:11;--w:210;--h:12">FIG.03 — SIGLIP-2 + BM25 → QWEN3-VL → SERVE</div>
+      <div class="abs node lit" style="--x:10;--y:74;--w:58;--h:80;--ld:0s">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 13l5-5 4 4 3-3 6 6"/><path d="M8 21h8M12 17v4"/></svg>
+        Media<small style="font-size:calc(7*var(--u));line-height:1.2">Images · Video<br>EasyOCR</small>
       </div>
-      <div class="abs node lit" style="--x:86;--y:34;--w:66;--h:60;--ld:.5s">
-        <svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
-        absa_core<small style="font-size:calc(6.9*var(--u));line-height:1.15">NFC · Teencode<br>PyVi · 70/15/15</small>
+      <div class="abs node row lit" style="--x:88;--y:43;--w:100;--h:42;--ld:.5s">
+        <svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.6 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.6 3 8 3s8-1.34 8-3"/></svg><span>SigLIP-2<small>Dual-LoRA · Qdrant</small></span>
       </div>
-      <div class="abs node lit" style="--x:164;--y:34;--w:74;--h:60;--ld:1.1s">
+      <div class="abs node row lit" style="--x:88;--y:125;--w:100;--h:42;--ld:.5s">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></svg><span>Vi-BM25 + RRF<small>OCR · MinIO · PG</small></span>
+      </div>
+      <div class="abs node lit" style="--x:204;--y:74;--w:50;--h:80;--ld:1.1s">
         <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M12 7.6V12M12 12 6.6 17M12 12l5.4 5"/></svg>
-        PhoBERT+XLM-R<small style="font-size:calc(6.9*var(--u));line-height:1.15">8 models<br>0.7911 F1</small>
+        Qwen3-VL<small style="font-size:calc(6.9*var(--u));line-height:1.2">8B 4-bit<br>QLoRA</small>
       </div>
-      <div class="abs node lit" style="--x:250;--y:34;--w:60;--h:60;--ld:1.7s">
+      <div class="abs node lit" style="--x:264;--y:74;--w:46;--h:80;--ld:1.6s">
         <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        ONNX INT8<small style="font-size:calc(6.9*var(--u));line-height:1.15">FastAPI +<br>Next.js 15</small>
+        T4 API<small style="font-size:calc(6.9*var(--u));line-height:1.2">Deadline<br>Scheduler</small>
       </div>
-      <div class="abs panel" style="--x:10;--y:106;--w:194;--h:166;overflow:hidden;padding:calc(6*var(--u)) calc(8*var(--u))">
-        <div style="font-size:calc(8.5*var(--u));font-weight:700;margin-bottom:calc(4*var(--u));color:var(--ink)">7-Target Output (6 Aspects)</div>
-        <table class="tb" style="font-size:calc(8.2*var(--u))">
-          <tr><td style="padding:calc(3*var(--u)) 0">Content</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
-          <tr><td style="padding:calc(3*var(--u)) 0">Physical</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
-          <tr><td style="padding:calc(3*var(--u)) 0">Packaging</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent neu" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Neutral</span></td></tr>
-          <tr><td style="padding:calc(3*var(--u)) 0">Delivery</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
-          <tr><td style="padding:calc(3*var(--u)) 0">Price</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent neg" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Negative</span></td></tr>
-          <tr><td style="padding:calc(3*var(--u)) 0">Service</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u));background:#f0ece3;color:var(--muted)">Absent</span></td></tr>
-        </table>
-      </div>
-      <div class="abs panel" style="--x:212;--y:106;--w:98;--h:166;background:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:calc(10*var(--u))">
-        <div><div style="font-size:calc(7.2*var(--u));font-family:var(--mono);color:var(--muted)">BENCHMARK</div><div style="font-size:calc(15*var(--u));font-weight:700;color:var(--accent);margin-top:calc(2*var(--u))">0.7911</div><div style="font-size:calc(7.5*var(--u));color:var(--ink2)">F1-Combined</div></div>
-        <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(10.5*var(--u));font-weight:700">0.7090</div><div style="font-size:calc(7.3*var(--u));color:var(--ink2)">Linear SVM base</div></div>
-        <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(10*var(--u));font-weight:700">8 models</div><div style="font-size:calc(7.3*var(--u));color:var(--ink2)">PhoBERT + XLM-R</div></div>
-        <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(8*var(--u));font-family:var(--mono);font-weight:600">SHA-256 split</div><div style="font-size:calc(7*var(--u));color:var(--ink2)">zero leakage</div></div>
+      <div class="abs stats" style="--x:10;--y:224;--w:300;--h:48">
+        <div><b>0.6720</b><span>MSVD-Vi R@1</span></div>
+        <div><b>0.7537</b><span>Oracle ANLS</span></div>
+        <div><b>24.7 ms</b><span>Search P95</span></div>
+        <div><b>324/324</b><span>15m Stress</span></div>
       </div>
     </div>
     <div class="txt" data-r style="--d:150">
-      <h3>Vietnamese Aspect-Based<br>Sentiment Analysis</h3>
-      <div class="meta"><span class="idx">03</span>Team of 2<i>·</i>2026<button class="case-link" data-open="2">Read case study <span>→</span></button></div>
-      <p class="problem"><span class="lbl">Problem</span>Overall and six-aspect sentiment for Vietnamese book reviews, on original data collected from scratch.</p>
+      <h3>VietMedia Search:<br>Multimodal Search &amp; VQA</h3>
+      <div class="meta"><span class="idx">03</span>Solo<i>·</i>2026<button class="case-link" data-open="3">Read case study <span>→</span></button></div>
+      <p class="problem"><span class="lbl">Problem</span>Self-hosted Vietnamese search and citation-grounded Visual QA across images, infographics, and videos on a single 16 GB GPU.</p>
       <div class="built"><span class="lbl">What I built</span>
         <ul>
-          <li>Tiki crawler and co-annotated 13,412 Vietnamese book reviews from 2,009 products for overall sentiment and six aspects.</li>
-          <li>Fine-tuned PhoBERT/XLM-R with two-stage heads, class-balanced focal loss, and joint-label sampling for class imbalance.</li>
-          <li>Benchmarked eight models using duplicate-aware splits and validation-only selection; DVC pipelines and GitHub Actions quality gates.</li>
+          <li>Fine-tuned SigLIP-2 Dual-LoRA + Vietnamese Okapi BM25 &amp; RRF for image, text, and clip-level video search.</li>
+          <li>4-bit Qwen3-VL-8B QLoRA with calibrated selective answering, citation grounding, and EasyOCR indexing.</li>
+          <li>Single-GPU-owner FastAPI service with deadline scheduling, multi-tenant stack (Next.js 15, PG16, Qdrant, MinIO, Celery), and full CI.</li>
         </ul>
       </div>
       <div class="evidence"><span class="lbl">Evidence</span>
         <div class="metrics">
-          <div class="metric w" style="height:calc(40*var(--u))"><b>0.7911</b><span>test F1-Combined<br>(PhoBERT + XLM-R)</span></div>
-          <div class="metric w" style="height:calc(40*var(--u))"><b>0.7090</b><span>test F1-Combined<br>(linear SVM)</span></div>
+          <div class="metric" style="height:calc(40*var(--u))"><b>0.6720</b><span>MSVD-Vi R@1<br>(+11.54 pp)</span></div>
+          <div class="metric" style="height:calc(40*var(--u))"><b>0.7537</b><span>Oracle ANLS<br>(Single: 0.90)</span></div>
+          <div class="metric" style="height:calc(40*var(--u))"><b>24.7 ms</b><span>warm search<br>HTTP P95</span></div>
         </div>
       </div>
       <div class="foot">
-        <div class="tags"><span>PyTorch</span><span>Transformers</span><span>DVC</span><span>ONNX</span></div>
-        <a class="gh" href="https://github.com/nvtanphat/tiki-book-review-absa" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> GitHub <svg class="ic arr" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <div class="tags"><span>SigLIP-2</span><span>Qwen3-VL</span><span>Qdrant</span><span>Next.js</span></div>
+        <a class="gh" href="https://github.com/nvtanphat/vietmedia-search" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> GitHub <svg class="ic arr" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
   </article>
 
         <div class="hs-end">
-          <span class="fig" style="position:static">MORE WORK</span>
-          <h3 class="serif">More experiments<br>&amp; code on GitHub</h3>
-          <p>Notebooks, evaluation scripts and smaller prototypes.</p>
-          <a class="btn btn-navy" href="https://github.com/nvtanphat" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> github.com/nvtanphat</a>
+          <span class="fig" style="position:static">MORE PROJECTS</span>
+          <h3 class="serif">Explore all projects<br>&amp; archive</h3>
+          <p>Browse every project by category (RAG, Multimodal, NLP) or inspect more experiments on GitHub.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px">
+            <button type="button" class="btn btn-navy" data-archive>Browse all projects (04) →</button>
+            <a class="btn btn-out" href="https://github.com/nvtanphat" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> GitHub</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1146,13 +1188,58 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
         <button class="hs-pdot is-on" data-s="0" aria-label="Project 1"></button>
         <button class="hs-pdot" data-s="1" aria-label="Project 2"></button>
         <button class="hs-pdot" data-s="2" aria-label="Project 3"></button>
-        <button class="hs-pdot" data-s="3" aria-label="More work"></button>
+        <button class="hs-pdot" data-s="3" aria-label="All projects"></button>
         <span class="hs-pnote">Swipe</span>
       </div>
       <button class="hs-pbtn" data-dir="1" aria-label="Next project">→</button>
     </div>
   </div>
 </section>
+
+<!-- Visual template for archived Project 04 (Vietnamese ABSA) used by Case Study modal -->
+<template id="vis-tpl-2">
+  <div class="vis" style="height:calc(286*var(--u))">
+    <svg class="wires" viewBox="0 0 320 286">
+      <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 9 5 0 9z" fill="#4a4743"/></marker></defs>
+      <path d="M74 64H84" marker-end="url(#a3)"/><path d="M152 64H162" marker-end="url(#a3)"/><path d="M238 64H248" marker-end="url(#a3)"/>
+      <g class="pk"><circle r="2.4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M42 64H280"/></circle></g>
+    </svg>
+    <div class="abs fig" style="--x:10;--y:11;--w:182;--h:12">FIG.04 — DATA → ABSA_CORE → ENSEMBLE</div>
+    <div class="abs node lit" style="--x:10;--y:34;--w:64;--h:60;--ld:0s">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Tiki Data<small style="font-size:calc(6.9*var(--u));line-height:1.15">13,412 reviews<br>2,009 books</small>
+    </div>
+    <div class="abs node lit" style="--x:86;--y:34;--w:66;--h:60;--ld:.5s">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+      absa_core<small style="font-size:calc(6.9*var(--u));line-height:1.15">NFC · Teencode<br>PyVi · 70/15/15</small>
+    </div>
+    <div class="abs node lit" style="--x:164;--y:34;--w:74;--h:60;--ld:1.1s">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M12 7.6V12M12 12 6.6 17M12 12l5.4 5"/></svg>
+      PhoBERT+XLM-R<small style="font-size:calc(6.9*var(--u));line-height:1.15">8 models<br>0.7911 F1</small>
+    </div>
+    <div class="abs node lit" style="--x:250;--y:34;--w:60;--h:60;--ld:1.7s">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      ONNX INT8<small style="font-size:calc(6.9*var(--u));line-height:1.15">FastAPI +<br>Next.js 15</small>
+    </div>
+    <div class="abs panel" style="--x:10;--y:106;--w:194;--h:166;overflow:hidden;padding:calc(6*var(--u)) calc(8*var(--u))">
+      <div style="font-size:calc(8.5*var(--u));font-weight:700;margin-bottom:calc(4*var(--u));color:var(--ink)">7-Target Output (6 Aspects)</div>
+      <table class="tb" style="font-size:calc(8.2*var(--u))">
+        <tr><td style="padding:calc(3*var(--u)) 0">Content</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
+        <tr><td style="padding:calc(3*var(--u)) 0">Physical</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
+        <tr><td style="padding:calc(3*var(--u)) 0">Packaging</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent neu" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Neutral</span></td></tr>
+        <tr><td style="padding:calc(3*var(--u)) 0">Delivery</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
+        <tr><td style="padding:calc(3*var(--u)) 0">Price</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent neg" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Negative</span></td></tr>
+        <tr><td style="padding:calc(3*var(--u)) 0">Service</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u));background:#f1f5f9;color:var(--muted)">Absent</span></td></tr>
+      </table>
+    </div>
+    <div class="abs panel" style="--x:212;--y:106;--w:98;--h:166;background:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:calc(10*var(--u))">
+      <div><div style="font-size:calc(7.2*var(--u));font-family:var(--mono);color:var(--muted)">BENCHMARK</div><div style="font-size:calc(15*var(--u));font-weight:700;color:var(--accent);margin-top:calc(2*var(--u))">0.7911</div><div style="font-size:calc(7.5*var(--u));color:var(--ink2)">F1-Combined</div></div>
+      <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(10.5*var(--u));font-weight:700">0.7090</div><div style="font-size:calc(7.3*var(--u));color:var(--ink2)">Linear SVM base</div></div>
+      <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(10*var(--u));font-weight:700">8 models</div><div style="font-size:calc(7.3*var(--u));color:var(--ink2)">PhoBERT + XLM-R</div></div>
+      <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(8*var(--u));font-family:var(--mono);font-weight:600">SHA-256 split</div><div style="font-size:calc(7*var(--u));color:var(--ink2)">zero leakage</div></div>
+    </div>
+  </div>
+</template>
 
 <div class="screen s-info"><div class="screen-in">
 <!-- ================= RESEARCH ================= -->
@@ -1237,7 +1324,7 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
   <div class="cs-bar">
     <div class="cs-in cs-bar-in">
       <button class="cs-btn cs-back" data-cs="close"><span>←</span> All projects</button>
-      <span class="cs-count">CASE STUDY <b>01</b> / 03</span>
+      <span class="cs-count">CASE STUDY <b>01</b> / 04</span>
       <div class="cs-ctrl">
         <button class="cs-btn cs-sq" data-cs="prev" aria-label="Previous project">←</button>
         <button class="cs-btn cs-sq" data-cs="next" aria-label="Next project">→</button>
@@ -1517,7 +1604,7 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
 
   /* ---------- case study data (from CV) ---------- */
   const CASES = [
-    { slug: 'legal-graphrag', repo: 'https://github.com/nvtanphat/ocop-rag', title: 'OCOP – Agentic Legal GraphRAG', role: 'Solo', year: '2026',
+    { slug: 'legal-graphrag', category: 'RAG / Agents', featured: true, repo: 'https://github.com/nvtanphat/ocop-rag', title: 'OCOP – Agentic Legal GraphRAG', role: 'Solo', year: '2026',
       lead: 'A legal QA system over 583 regulatory PDF pages using a source-validated temporal knowledge graph, three-tier hybrid routing, coverage-graded recovery, and fail-closed claim verification.',
       fig: 'FIG.01 — OCR’d PDFs → temporal GraphRAG + 3-tier routing → fail-closed claim check',
       metrics: [['99%', 'Recall@5'], ['0.848', 'MRR'], ['583', 'regulatory PDF pages'], ['100', 'page-level queries']],
@@ -1527,7 +1614,7 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
         ['Three-tier routing & reranking', [['p', 'Single-pass retrieval can miss relevant evidence across keyword, semantic, graph, and structured legal queries.'], ['f', 'Routed queries through <b>three tiers</b> across <b>BM25, dense, graph, and structured search</b>; combined <b>RRF and cross-encoder reranking</b> for <b>99% Recall@5</b> and <b>0.848 MRR</b> on 100 page-level queries.']]],
         ['Evidence recovery & fail-closed verification', [['p', 'An answer can state a legal score, negation, or star rating that the cited sources do not support.'], ['f', 'Recovered missing evidence using <b>coverage grading</b> and rejected unsupported legal claims via <b>fail-closed verification</b>; linked citations to original <b>PDF pages and bounding boxes</b>.']]]],
       stack: ['Python', 'LangGraph', 'VietOCR', 'Qdrant', 'Redis', 'PostgreSQL', 'Celery', 'ONNX Runtime', 'FastAPI'] },
-    { slug: 'support-agent', repo: 'https://github.com/nvtanphat/ShopSupport-AI', title: 'Transaction‑Safe Customer Support Agent', role: 'Solo', year: '2026',
+    { slug: 'support-agent', category: 'RAG / Agents', featured: true, repo: 'https://github.com/nvtanphat/ShopSupport-AI', title: 'Transaction‑Safe Customer Support Agent', role: 'Solo', year: '2026',
       lead: 'A 5-node LangGraph agent with 11 tools for order lookup, cancellations and returns, separating LLM proposals from backend execution.',
       fig: 'FIG.02 — the LLM only proposes; the backend executes after customer confirmation',
       metrics: [['46/48', 'real-LLM runs passed'], ['51/51', 'required tool calls'], ['0', 'unauthorized actions'], ['16', 'test scenarios']],
@@ -1537,7 +1624,7 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
         ['Unsafe AI transactions', [['p', 'An LLM that can change orders or refunds on its own is a risk.'], ['f', 'Separated <b>LLM proposals from execution</b> via <b>customer confirmation</b> and <b>risk-based approval</b>; <b>row locks and idempotent execution</b> prevented duplicate refunds in a <b>6-request concurrency test</b>.']]],
         ['Reply & tool verification', [['p', 'A fluent reply does not show that the right tool ran or that the database ended in the right state.'], ['f', 'Verified replies against tool outputs; in <b>16 scenarios</b>, <b>46/48 real-LLM runs passed</b>, with <b>51/51 correct required tool calls</b> and <b>zero unauthorized financial actions</b>.']]]],
       stack: ['Python', 'LangGraph', 'Gemini', 'MCP', 'FastAPI', 'PostgreSQL', 'React'] },
-    { slug: 'vietnamese-absa', repo: 'https://github.com/nvtanphat/tiki-book-review-absa', title: 'Vietnamese Aspect‑Based Sentiment Analysis', role: 'Team of 2', year: '2026',
+    { slug: 'vietnamese-absa', category: 'NLP', featured: false, shotBase: 'project-3', repo: 'https://github.com/nvtanphat/tiki-book-review-absa', title: 'Vietnamese Aspect‑Based Sentiment Analysis', role: 'Team of 2', year: '2026',
       lead: 'Overall and six-aspect sentiment for Vietnamese book reviews, built on original data: a custom Tiki crawler and 13,412 co-annotated reviews.',
       fig: 'FIG.03 — illustrative output: one sentiment label per aspect',
       metrics: [['0.7911', 'test F1-Combined'], ['0.7090', 'linear SVM'], ['13,412', 'annotated reviews'], ['8', 'models benchmarked']],
@@ -1546,7 +1633,18 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
         ['Original training data', ['Built a <b>Tiki crawler</b> and <b>co-annotated 13,412</b> Vietnamese book reviews from <b>2,009 products</b>.', 'Labels cover overall sentiment and <b>six aspects</b>.']],
         ['Handling class imbalance', [['p', 'Rare sentiment classes and multi-aspect sparsity degrade prediction accuracy.'], ['f', 'Fine-tuned <b>PhoBERT/XLM-R</b> with <b>two-stage heads</b>, <b>class-balanced focal loss</b>, and <b>joint-label sampling</b> for class imbalance; ensemble test <b>F1-Combined: 0.7911</b> vs. 0.7090 (linear SVM).']]],
         ['Benchmarks & release gates', ['Benchmarked <b>eight models</b> using <b>duplicate-aware splits</b> and <b>validation-only selection</b>.', 'Built <b>DVC pipelines</b> and <b>GitHub Actions quality gates</b> to control model releases.']]],
-      stack: ['Python', 'PyTorch', 'Transformers', 'Optuna', 'DVC', 'ONNX Runtime', 'FastAPI', 'Next.js'] }
+      stack: ['Python', 'PyTorch', 'Transformers', 'Optuna', 'DVC', 'ONNX Runtime', 'FastAPI', 'Next.js'] },
+    { slug: 'vietmedia-search', category: 'Multimodal', featured: true, repo: 'https://github.com/nvtanphat/vietmedia-search', title: 'VietMedia Search: Multimodal Search & Grounded VQA', role: 'Solo', year: '2026',
+      lead: 'Self-hosted Vietnamese multimodal search and citation-grounded Visual QA for images, infographics, and short video clips—running SigLIP-2 and 4-bit Qwen3-VL-8B concurrently on a single 16 GB Tesla T4 GPU.',
+      fig: 'FIG.04 — SigLIP-2 Dual-LoRA + Vietnamese BM25/RRF → Qwen3-VL-8B QLoRA → Single-T4 Serving',
+      metrics: [['0.6720', 'MSVD-Vi R@1 (+11.54 pp)'], ['0.7537', 'Oracle ANLS (Single: 0.9019)'], ['24.74 ms', 'warm HTTP search P95'], ['324/324', '15-min mixed stress (c=4)']],
+      note: 'Zero-shot UIT-OpenViIC T2I R@1: 0.3948 (+4.60 pp vs pretrained), I2T Hit@1: 0.5847. Live Qdrant ANN Recall@10: 1.0000.',
+      secs: [
+        ['Multimodal Vietnamese retrieval', [['p', 'Off-the-shelf embeddings underperform on Vietnamese video captions, decimals, units, and dense infographic text.'], ['f', 'Fine-tuned <b>SigLIP-2 Dual-LoRA</b> (dim=1152, 4-frame video mean pooling) fused with a custom <b>Vietnamese Okapi BM25 + RRF</b> index. Reached <b>R@1 = 0.6720</b> (+11.54 pp) / <b>R@5 = 0.8983</b> / <b>MRR = 0.7718</b> on MSVD-Vi test, and <b>T2I R@1 = 0.3948</b> (+4.60 pp) zero-shot on UIT-OpenViIC.']]],
+        ['Grounded Visual QA & selective answering', [['p', 'Dense infographics require high-resolution visual reading and explicit citation grounding without hallucination.'], ['f', 'Fine-tuned 4-bit NF4 <b>Qwen3-VL-8B QLoRA</b> with <b>EasyOCR</b> indexing and deterministic decoding, achieving <b>0.7537 Oracle ANLS</b> (<b>0.9019</b> single-image, <b>0.6055</b> multi-image) on ViInfographicVQA frozen_50, paired with a calibrated logistic selective-answering gate.']]],
+        ['Single-GPU-owner serving & reliability', [['p', 'Co-hosting retrieval and an 8B VLM on one 16 GB T4 risks OOM, head-of-line blocking, and duplicate replicas.'], ['f', 'Built a dedicated <b>ai-service</b> with a dual-lane <b>DeadlineScheduler</b> (cost-aware deadline, cooperative cancellation, bounded queues, HMAC internal auth) and memory-bounded serving. Passed <b>324/324</b> sustained mixed requests (15 min, c=4), <b>24.74 ms</b> warm search P95, <b>69.69%</b> peak VRAM, and <b>100%</b> shutdown VRAM release.']]],
+        ['Full-stack engineering & CI', ['Multi-tenant stack: <b>FastAPI</b>, <b>PostgreSQL 16</b>, <b>Qdrant</b>, <b>MinIO</b>, <b>Celery/Redis</b>, and <b>Next.js 15 / React 19 / TypeScript</b>.', '<b>138 unit tests</b> passing alongside GitHub Actions CI covering <code>ruff</code>, <code>mypy</code>, <code>vulture</code>, <code>alembic</code> migrations, static import-boundary checks, frontend builds, and Docker builds.']]],
+      stack: ['PyTorch', 'SigLIP-2', 'Qwen3-VL', 'FastAPI', 'PostgreSQL', 'Qdrant', 'MinIO', 'Celery', 'Next.js', 'Docker'] }
   ];
   const ghIcon = (document.querySelector('.gh .logo') || {}).outerHTML || '';
 
@@ -1557,9 +1655,11 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
 
   const render = i => {
     const c = CASES[i], nx = CASES[(i + 1) % CASES.length];
-    const sImg = panels[i].querySelector('.vis.has-shot .shot-view img');
-    const shot = sImg ? sImg.getAttribute('src') : '';
-    const shotGif = sImg ? sImg.dataset.base + '.gif' : '';
+    const panel = panels.find(p => +p.dataset.case === i);
+    const tpl = document.getElementById('vis-tpl-' + i);
+    const sImg = panel ? panel.querySelector('.vis.has-shot .shot-view img') : null;
+    const shot = sImg ? sImg.getAttribute('src') : (c.shotBase ? c.shotBase + '.webp' : '');
+    const shotGif = sImg ? sImg.dataset.base + '.gif' : (c.shotBase ? c.shotBase + '.gif' : '');
     body.innerHTML = `
       <header class="cs-head">
         <div class="meta cs-r" style="--i:0"><span class="idx">${pad(i)}</span>${c.role}<i>·</i>${c.year}</div>
@@ -1570,7 +1670,7 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
           <a class="btn btn-navy" href="${c.repo || ghUrl}" target="_blank" rel="noopener">${ghIcon} View on GitHub</a>
         </div>
       </header>
-      ${shot ? `<figure class="cs-shot cs-r" style="--i:4"><div class="shot-frame"><div class="shot-bar"><i></i><i></i><i></i><span>${c.title}</span></div><img src="${shotGif}" data-still="${shot}" onerror="if(this.getAttribute('src')!==this.dataset.still)this.src=this.dataset.still" alt="Demo of ${c.title}"></div></figure>` : ''}
+      ${shot ? `<figure class="cs-shot cs-r" style="--i:4"><div class="shot-frame"><div class="shot-bar"><i></i><i></i><i></i><span>${c.title}</span></div><img src="${shotGif}" data-still="${shot}" onerror="if(this.getAttribute('src')!==this.dataset.still){this.src=this.dataset.still}else{this.closest('figure').remove()}" alt="Demo of ${c.title}"></div></figure>` : ''}
       <figure class="cs-fig cs-r" style="--i:4"><div class="cs-fig-in"><div class="cs-slot"></div><figcaption>${c.fig}</figcaption></div></figure>
       <div class="cs-metrics cs-r" style="--i:5">${c.metrics.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
       <p class="cs-note cs-r" style="--i:5">${c.note}</p>
@@ -1578,11 +1678,16 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
         <section class="cs-sec cs-r" style="--i:${6 + k}"><h4><span>${pad(k)}</span>${h}</h4><ul>${items.map(x => Array.isArray(x) ? `<li class="pf-li"><span class="pf ${x[0]}">${x[0] === 'p' ? 'Problem' : 'Fix'}</span>${x[1]}</li>` : `<li>${x}</li>`).join('')}</ul></section>`).join('')}
       </div>
       <a class="cs-next cs-r" style="--i:11" data-cs="next"><span><small>NEXT PROJECT · ${pad((i + 1) % CASES.length)}</small><b>${nx.title}</b></span><i>→</i></a>`;
-    const fig = panels[i].querySelector('.vis').cloneNode(true);
-    fig.querySelectorAll('.shot-wrap, .vt').forEach(n => n.remove()); fig.classList.remove('has-shot', 'show-shot');
-    fig.removeAttribute('data-r'); fig.classList.add('in'); fig.style.removeProperty('--mx'); fig.style.removeProperty('--my');
-    $('.cs-slot', body).replaceWith(fig);
-    cleanup(); cleanup = window.initChat ? window.initChat($('.chat', fig)) : () => {};
+    const srcVis = panel ? panel.querySelector('.vis') : (tpl ? tpl.content.querySelector('.vis') : null);
+    if (srcVis) {
+      const fig = srcVis.cloneNode(true);
+      fig.querySelectorAll('.shot-wrap, .vt').forEach(n => n.remove()); fig.classList.remove('has-shot', 'show-shot');
+      fig.removeAttribute('data-r'); fig.classList.add('in'); fig.style.removeProperty('--mx'); fig.style.removeProperty('--my');
+      $('.cs-slot', body).replaceWith(fig);
+      cleanup(); cleanup = window.initChat ? window.initChat($('.chat', fig)) : () => {};
+    } else {
+      $('.cs-fig', body).remove();
+    }
     countEl.textContent = pad(i);
     cs.scrollTop = 0; prog.style.transform = 'scaleX(0)';
     setTimeout(() => $$('.cs-metrics b', body).forEach(b => window.countUp && window.countUp(b)), 650);
@@ -1622,7 +1727,79 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
   addEventListener('popstate', fromHash);
 
   $$('[data-open]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); open(+b.dataset.open); }));
-  panels.forEach((pn, i) => pn.querySelector('.vis').addEventListener('click', () => open(i)));
+  panels.forEach(pn => pn.querySelector('.vis').addEventListener('click', () => open(+pn.dataset.case)));
+
+  /* ---------- project archive overlay (scales cleanly to 6-7+ projects) ---------- */
+  const arc = document.createElement('div');
+  arc.className = 'arc';
+  arc.id = 'archive';
+  arc.setAttribute('role', 'dialog');
+  arc.setAttribute('aria-modal', 'true');
+  arc.setAttribute('aria-labelledby', 'arc-title');
+  arc.setAttribute('aria-hidden', 'true');
+  const cats = ['All', ...new Set(CASES.map(c => c.category))];
+  let arcCat = 'All';
+  arc.innerHTML = `
+    <div class="arc-panel">
+      <div class="arc-head">
+        <div>
+          <h3 id="arc-title">All Projects (${String(CASES.length).padStart(2, '0')})</h3>
+          <p>Three featured systems stay on the main view; browse the full catalog and filter by domain here.</p>
+        </div>
+        <button type="button" class="arc-x" data-arc-close aria-label="Close">✕</button>
+      </div>
+      <div class="arc-filters">${cats.map(k => `<button type="button" class="arc-f${k === 'All' ? ' on' : ''}" data-cat="${k}">${k === 'All' ? `All (${CASES.length})` : k}</button>`).join('')}</div>
+      <div class="arc-grid"></div>
+    </div>`;
+  document.body.appendChild(arc);
+
+  const renderArc = () => {
+    const grid = $('.arc-grid', arc);
+    grid.innerHTML = CASES.map((c, idx) => ({ c, idx }))
+      .filter(({ c }) => arcCat === 'All' || c.category === arcCat)
+      .map(({ c, idx }) => `
+        <article class="arc-card">
+          <div class="arc-meta">
+            <span>${pad(idx)} · ${c.role} · ${c.year}</span>
+            ${c.featured ? '<span class="arc-badge">Featured</span>' : `<span class="arc-badge" style="background:#f1f5f9;color:var(--ink2);border-color:var(--line)">${c.category}</span>`}
+          </div>
+          <h4>${c.title}</h4>
+          <p>${c.lead}</p>
+          <div class="arc-metrics">${c.metrics.slice(0, 2).map(([v, l]) => `<span>${v} · ${l}</span>`).join('')}</div>
+          <div class="arc-tags">${c.stack.slice(0, 5).map(t => `<span>${t}</span>`).join('')}</div>
+          <div class="arc-acts">
+            <button type="button" data-arc-open="${idx}">Read case study →</button>
+            <a href="${c.repo}" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>`).join('');
+  };
+  const openArc = () => {
+    renderArc();
+    arc.classList.add('open');
+    arc.setAttribute('aria-hidden', 'false');
+    root.classList.add('cs-lock');
+  };
+  const closeArc = () => {
+    arc.classList.remove('open');
+    arc.setAttribute('aria-hidden', 'true');
+    if (cur === -1) root.classList.remove('cs-lock');
+  };
+  $$('[data-archive]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openArc(); }));
+  arc.addEventListener('click', e => {
+    if (e.target === arc || e.target.closest('[data-arc-close]')) { closeArc(); return; }
+    const f = e.target.closest('[data-cat]');
+    if (f) {
+      arcCat = f.dataset.cat;
+      $$('.arc-f', arc).forEach(x => x.classList.toggle('on', x === f));
+      renderArc();
+      return;
+    }
+    const o = e.target.closest('[data-arc-open]');
+    if (o) { closeArc(); open(+o.dataset.arcOpen); }
+  });
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape' && arc.classList.contains('open') && cur === -1) closeArc();
+  });
   cs.addEventListener('click', e => {
     const a = e.target.closest('[data-cs]'); if (!a) return;
     const act = a.dataset.cs;
