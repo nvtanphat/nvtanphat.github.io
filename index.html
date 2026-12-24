@@ -196,12 +196,12 @@ nav{height:calc(47*var(--u));display:flex;align-items:center;justify-content:spa
 .edu .s{font-size:var(--fs-body);color:var(--ink);padding-top:calc(2*var(--u))}
 
 /* CONTACT */
-.talk{display:flex;align-items:center;gap:calc(16*var(--u));background:var(--surface);border:1px solid var(--line2);border-radius:calc(9*var(--u));margin-top:calc(20*var(--u));padding:calc(10*var(--u)) calc(12*var(--u)) calc(10*var(--u)) calc(20*var(--u))}
-.talk>svg{width:calc(30*var(--u));height:calc(30*var(--u));color:var(--navy)}
+.talk{display:flex;align-items:center;gap:calc(12*var(--u));background:var(--surface);border:1px solid var(--line2);border-radius:calc(9*var(--u));margin-top:calc(20*var(--u));padding:calc(12*var(--u)) calc(14*var(--u)) calc(12*var(--u)) calc(16*var(--u))}
+.talk>svg{width:calc(24*var(--u));height:calc(24*var(--u));color:var(--navy)}
 .talk h2{font-family:var(--serif);font-weight:700;font-size:var(--fs-h3);line-height:1.1}
-.talk p{font-size:var(--fs-sm);color:var(--ink2);line-height:1.45;margin-top:calc(3*var(--u));white-space:nowrap}
-.talk .acts{margin-left:auto;display:flex;gap:calc(9*var(--u))}
-.talk .btn{height:calc(26*var(--u));padding:0 calc(9*var(--u));font-size:var(--fs-sm)}
+.talk p{font-size:var(--fs-sm);color:var(--ink2);line-height:1.45;margin-top:calc(3*var(--u));white-space:normal}
+.talk .acts{margin-left:auto;display:flex;align-items:center;gap:calc(6*var(--u));flex-wrap:wrap;justify-content:flex-end}
+.talk .btn{height:calc(26*var(--u));padding:0 calc(8*var(--u));font-size:var(--fs-sm);letter-spacing:0}
 .talk .btn svg{width:calc(12*var(--u));height:calc(12*var(--u))}
 .btn-out{background:#fff;border:1px solid #d3ccbe;color:var(--ink)}
 .btn-out:hover{border-color:var(--navy);color:var(--navy)}
@@ -375,9 +375,9 @@ nav.stuck::before{box-shadow:0 8px 24px -18px rgba(23,22,20,.35)}
 html{scroll-snap-type:y proximity}
 .hs-snap{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start;pointer-events:none}
 .hs{position:relative;margin-top:calc(22*var(--u));
-  --u: min(var(--U), calc((100vh - 64*var(--U) - 24px) / 495)); --t: var(--u)}
+  --u: min(var(--U), calc((100vh - 64*var(--U) - 24px) / 515)); --t: var(--u)}
 .hs-sticky{position:sticky;top:0;height:100vh;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;
-  display:flex;flex-direction:column;justify-content:center;padding:calc(58*var(--U)) 0 calc(14*var(--U))}
+  display:flex;flex-direction:column;justify-content:flex-start;padding:calc(56*var(--U)) 0 calc(16*var(--U))}
 .hs-wrap{width:calc(674*var(--U));margin:0 auto}
 .hs-rail{position:relative;display:flex;align-items:center;gap:calc(6*var(--u));margin-top:calc(12*var(--u));padding:0 calc(5*var(--u)) calc(8*var(--u))}
 .hs-tab{display:inline-flex;align-items:center;gap:calc(7*var(--u));background:none;border:1px solid transparent;border-radius:99px;padding:calc(4*var(--u)) calc(11*var(--u)) calc(4*var(--u)) calc(9*var(--u));font:500 calc(10.5*var(--t)) var(--sans);color:var(--muted);cursor:pointer;transition:color .3s,border-color .3s,background .3s}
@@ -714,7 +714,7 @@ body::after{opacity:.035}
 .shot-hint{border-radius:0;letter-spacing:.14em;text-transform:uppercase;font-size:calc(7.2*var(--u));background:rgba(20,19,17,.88)}
 .vt{border-radius:0}
 .vt button{border-radius:0;letter-spacing:.06em}
-.txt h3{font-weight:600;font-size:var(--fs-h2);line-height:1.02;letter-spacing:-.008em}
+.txt h3{font-weight:600;font-size:var(--fs-h3);line-height:1.12;letter-spacing:-.015em}
 .meta{font-size:var(--fs-sm);letter-spacing:.06em;margin-top:calc(8*var(--u))}
 .hs .meta{color:var(--accent)}
 .idx{font-family:var(--serif);font-style:italic;font-size:var(--fs-lg);font-weight:500;border-right-color:var(--line2)}
@@ -770,7 +770,7 @@ body::after{opacity:.035}
 .talk .btn-navy:hover{background:#1d4ed8!important}
 .talk .btn-out{background:transparent;border-color:rgba(255,255,255,.28);color:#f8fafc}
 .talk .btn-out:hover{border-color:#fff;color:#fff}
-.talk .btn{letter-spacing:.04em}
+.talk .btn{letter-spacing:0}
 footer{font-size:var(--fs-sm);letter-spacing:.02em}
 footer b{font-family:var(--sans);font-size:var(--fs-body);font-weight:600;letter-spacing:0}
 
