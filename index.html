@@ -590,6 +590,28 @@ html.touch .vis.has-gif:not(.playing) .h-touch{display:inline}
 }
 @media (max-width: 1240px){ .dots{right:8px} }
 
+/* Blueprint dot-grid background + cursor spotlight (Linear/Vercel style) */
+.s-hero{position:relative}
+.s-hero::before,.s-hero::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1}
+.s-hero::before{
+  background-image:radial-gradient(#cbd5e1 1px,transparent 1px);
+  background-size:24px 24px;
+  opacity:.55;
+  -webkit-mask-image:radial-gradient(ellipse 85% 65% at 50% 24%,#000 18%,transparent 78%);
+  mask-image:radial-gradient(ellipse 85% 65% at 50% 24%,#000 18%,transparent 78%);
+}
+.s-hero::after{
+  background-image:radial-gradient(rgba(37,99,235,.55) 1.25px,transparent 1.25px);
+  background-size:24px 24px;
+  opacity:var(--spot-o,0);
+  transition:opacity .35s var(--ease);
+  -webkit-mask-image:radial-gradient(220px circle at var(--sx,50%) var(--sy,30%),#000 0%,transparent 72%);
+  mask-image:radial-gradient(220px circle at var(--sx,50%) var(--sy,30%),#000 0%,transparent 72%);
+}
+@media (hover: none), (prefers-reduced-motion: reduce){
+  .s-hero::after{display:none}
+}
+
 /* ================= FX ================= */
 /* intro curtain */
 .loader{position:fixed;inset:0;z-index:300;background:#171614;color:#f5f2ec;display:flex;flex-direction:column;justify-content:space-between;padding:28px 40px 32px;transition:transform 1s cubic-bezier(.76,0,.24,1),border-radius 1s cubic-bezier(.76,0,.24,1)}
@@ -1960,6 +1982,24 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
     dots.forEach((d, i) => d.classList.toggle('on', i === a));
   };
   addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+})();
+
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  const heroBg = document.querySelector('.s-hero');
+  if (!heroBg) return;
+  let raf = 0, mx = 0, my = 0;
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      heroBg.style.setProperty('--sx', mx + 'px');
+      heroBg.style.setProperty('--sy', my + 'px');
+      heroBg.style.setProperty('--spot-o', '1');
+      raf = 0;
+    });
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => heroBg.style.setProperty('--spot-o', '0'));
 })();
 </script>
 </body>
