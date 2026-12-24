@@ -973,12 +973,12 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
     <div class="hs-wrap">
   <div class="sec-head" data-r>
     <h2>Selected Work<sup class="cnt">03</sup></h2>
-    <p class="aside">Three featured systems across GraphRAG, multimodal AI, and safe agents. <button type="button" class="case-link" data-archive style="margin-left:6px;display:inline-flex">All projects (04) <span>→</span></button></p>
+    <p class="aside">Three featured systems across GraphRAG, safe agents, and Vietnamese NLP. <button type="button" class="case-link" data-archive style="margin-left:6px;display:inline-flex">All projects (04) <span>→</span></button></p>
   </div>
       <div class="hs-rail" data-r style="--d:120">
         <button class="hs-tab is-on" data-i="0"><span>01</span>OCOP Legal GraphRAG</button>
         <button class="hs-tab" data-i="1"><span>02</span>Support Agent</button>
-        <button class="hs-tab" data-i="2"><span>03</span>VietMedia Search</button>
+        <button class="hs-tab" data-i="2"><span>03</span>Sentiment Analysis</button>
         <button type="button" class="arc-btn" data-archive>All projects (04) →</button>
         <span class="hs-hint" style="margin-left:10px">Scroll <i>→</i></span>
         <div class="hs-line"><div class="hs-fill"></div></div>
@@ -1104,69 +1104,69 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
     </div>
   </article>
 
-  <!-- Project 3 (Featured): VietMedia Search -->
-  <article class="proj hs-panel" data-case="3">
-    <div class="vis" data-r style="height:calc(290*var(--u))"><span class="vis-cta" aria-hidden="true">View<br>case</span><div class="shot-wrap"><div class="shot-frame" style="--z:1.4;--ox:10%;--oy:25%"><div class="shot-bar"><i></i><i></i><i></i><span>VietMedia Search</span></div><div class="shot-view"><img data-base="project-4" alt="Screenshot of VietMedia Search"></div><span class="shot-hint"><b class="h-idle">▶ Hover to play demo</b><b class="h-touch">▶ Tap for demo</b><b class="h-play">● Playing · multimodal search + QA</b></span></div></div><div class="vt"><button class="on" data-v="shot">Demo</button><button data-v="arch">Architecture</button></div>
-      <svg class="wires" viewBox="0 0 320 290">
-        <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 9 5 0 9z" fill="#4a4743"/></marker></defs>
-        <path d="M68 114H78V64H88" marker-end="url(#a4)"/><path d="M68 114H78V146H88" marker-end="url(#a4)"/>
-        <path d="M188 64H196V114H204" marker-end="url(#a4)"/><path d="M188 146H196V114H204" marker-end="url(#a4)"/>
-        <path d="M254 114H264" marker-end="url(#a4)"/>
-        <g class="pk">
-          <circle r="2.3"><animateMotion dur="2.2s" repeatCount="indefinite" path="M68 114H78V64H88"/></circle>
-          <circle r="2.3"><animateMotion dur="2.2s" begin=".25s" repeatCount="indefinite" path="M68 114H78V146H88"/></circle>
-          <circle r="2.3"><animateMotion dur="2.2s" begin=".9s" repeatCount="indefinite" path="M188 64H196V114H204"/></circle>
-          <circle r="2.3"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M188 146H196V114H204"/></circle>
-          <circle r="2.3"><animateMotion dur="1.4s" begin="1.4s" repeatCount="indefinite" path="M254 114H264"/></circle>
-        </g>
+  <!-- Project 3 (Featured): Vietnamese ABSA -->
+  <article class="proj hs-panel" data-case="2">
+    <div class="vis" data-r style="height:calc(286*var(--u))"><span class="vis-cta" aria-hidden="true">View<br>case</span><div class="shot-wrap"><div class="shot-frame" style="--z:1.5;--ox:5%;--oy:38%"><div class="shot-bar"><i></i><i></i><i></i><span>Vietnamese ABSA</span></div><div class="shot-view"><img data-base="project-3" alt="Screenshot of Vietnamese ABSA"></div><span class="shot-hint"><b class="h-idle">▶ Hover to play demo</b><b class="h-touch">▶ Tap for demo</b><b class="h-play">● Playing · six-aspect result</b></span></div></div><div class="vt"><button class="on" data-v="shot">Demo</button><button data-v="arch">Architecture</button></div>
+      <svg class="wires" viewBox="0 0 320 286">
+        <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 9 5 0 9z" fill="#4a4743"/></marker></defs>
+        <path d="M74 64H84" marker-end="url(#a3)"/><path d="M152 64H162" marker-end="url(#a3)"/><path d="M238 64H248" marker-end="url(#a3)"/>
+        <g class="pk"><circle r="2.4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M42 64H280"/></circle></g>
       </svg>
-      <div class="abs fig" style="--x:10;--y:11;--w:210;--h:12">FIG.03 — SIGLIP-2 + BM25 → QWEN3-VL → SERVE</div>
-      <div class="abs node lit" style="--x:10;--y:74;--w:58;--h:80;--ld:0s">
-        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 13l5-5 4 4 3-3 6 6"/><path d="M8 21h8M12 17v4"/></svg>
-        Media<small style="font-size:calc(7*var(--u));line-height:1.2">Images · Video<br>EasyOCR</small>
+      <div class="abs fig" style="--x:10;--y:11;--w:182;--h:12">FIG.03 — DATA → ABSA_CORE → ENSEMBLE</div>
+      <div class="abs node lit" style="--x:10;--y:34;--w:64;--h:60;--ld:0s">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Tiki Data<small style="font-size:calc(6.9*var(--u));line-height:1.15">13,412 reviews<br>2,009 books</small>
       </div>
-      <div class="abs node row lit" style="--x:88;--y:43;--w:100;--h:42;--ld:.5s">
-        <svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.6 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.6 3 8 3s8-1.34 8-3"/></svg><span>SigLIP-2<small>Dual-LoRA · Qdrant</small></span>
+      <div class="abs node lit" style="--x:86;--y:34;--w:66;--h:60;--ld:.5s">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
+        absa_core<small style="font-size:calc(6.9*var(--u));line-height:1.15">NFC · Teencode<br>PyVi · 70/15/15</small>
       </div>
-      <div class="abs node row lit" style="--x:88;--y:125;--w:100;--h:42;--ld:.5s">
-        <svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></svg><span>Vi-BM25 + RRF<small>OCR · MinIO · PG</small></span>
-      </div>
-      <div class="abs node lit" style="--x:204;--y:74;--w:50;--h:80;--ld:1.1s">
+      <div class="abs node lit" style="--x:164;--y:34;--w:74;--h:60;--ld:1.1s">
         <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M12 7.6V12M12 12 6.6 17M12 12l5.4 5"/></svg>
-        Qwen3-VL<small style="font-size:calc(6.9*var(--u));line-height:1.2">8B 4-bit<br>QLoRA</small>
+        PhoBERT+XLM-R<small style="font-size:calc(6.9*var(--u));line-height:1.15">8 models<br>0.7911 F1</small>
       </div>
-      <div class="abs node lit" style="--x:264;--y:74;--w:46;--h:80;--ld:1.6s">
+      <div class="abs node lit" style="--x:250;--y:34;--w:60;--h:60;--ld:1.7s">
         <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        T4 API<small style="font-size:calc(6.9*var(--u));line-height:1.2">Deadline<br>Scheduler</small>
+        ONNX INT8<small style="font-size:calc(6.9*var(--u));line-height:1.15">FastAPI +<br>Next.js 15</small>
       </div>
-      <div class="abs stats" style="--x:10;--y:224;--w:300;--h:48">
-        <div><b>0.6720</b><span>MSVD-Vi R@1</span></div>
-        <div><b>0.7537</b><span>Oracle ANLS</span></div>
-        <div><b>24.7 ms</b><span>Search P95</span></div>
-        <div><b>324/324</b><span>15m Stress</span></div>
+      <div class="abs panel" style="--x:10;--y:106;--w:194;--h:166;overflow:hidden;padding:calc(6*var(--u)) calc(8*var(--u))">
+        <div style="font-size:calc(8.5*var(--u));font-weight:700;margin-bottom:calc(4*var(--u));color:var(--ink)">7-Target Output (6 Aspects)</div>
+        <table class="tb" style="font-size:calc(8.2*var(--u))">
+          <tr><td style="padding:calc(3*var(--u)) 0">Content</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
+          <tr><td style="padding:calc(3*var(--u)) 0">Physical</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
+          <tr><td style="padding:calc(3*var(--u)) 0">Packaging</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent neu" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Neutral</span></td></tr>
+          <tr><td style="padding:calc(3*var(--u)) 0">Delivery</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
+          <tr><td style="padding:calc(3*var(--u)) 0">Price</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent neg" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Negative</span></td></tr>
+          <tr><td style="padding:calc(3*var(--u)) 0">Service</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u));background:#f1f5f9;color:var(--muted)">Absent</span></td></tr>
+        </table>
+      </div>
+      <div class="abs panel" style="--x:212;--y:106;--w:98;--h:166;background:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:calc(10*var(--u))">
+        <div><div style="font-size:calc(7.2*var(--u));font-family:var(--mono);color:var(--muted)">BENCHMARK</div><div style="font-size:calc(15*var(--u));font-weight:700;color:var(--accent);margin-top:calc(2*var(--u))">0.7911</div><div style="font-size:calc(7.5*var(--u));color:var(--ink2)">F1-Combined</div></div>
+        <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(10.5*var(--u));font-weight:700">0.7090</div><div style="font-size:calc(7.3*var(--u));color:var(--ink2)">Linear SVM base</div></div>
+        <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(10*var(--u));font-weight:700">8 models</div><div style="font-size:calc(7.3*var(--u));color:var(--ink2)">PhoBERT + XLM-R</div></div>
+        <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(8*var(--u));font-family:var(--mono);font-weight:600">SHA-256 split</div><div style="font-size:calc(7*var(--u));color:var(--ink2)">zero leakage</div></div>
       </div>
     </div>
     <div class="txt" data-r style="--d:150">
-      <h3>VietMedia Search:<br>Multimodal Search &amp; VQA</h3>
-      <div class="meta"><span class="idx">03</span>Solo<i>·</i>2026<button class="case-link" data-open="3">Read case study <span>→</span></button></div>
-      <p class="problem"><span class="lbl">Problem</span>Self-hosted Vietnamese search and citation-grounded Visual QA across images, infographics, and videos on a single 16 GB GPU.</p>
+      <h3>Vietnamese Aspect-Based<br>Sentiment Analysis</h3>
+      <div class="meta"><span class="idx">03</span>Team of 2<i>·</i>2026<button class="case-link" data-open="2">Read case study <span>→</span></button></div>
+      <p class="problem"><span class="lbl">Problem</span>Overall and six-aspect sentiment for Vietnamese book reviews, on original data collected from scratch.</p>
       <div class="built"><span class="lbl">What I built</span>
         <ul>
-          <li>Fine-tuned SigLIP-2 Dual-LoRA + Vietnamese Okapi BM25 &amp; RRF for image, text, and clip-level video search.</li>
-          <li>4-bit Qwen3-VL-8B QLoRA with calibrated selective answering, citation grounding, and EasyOCR indexing.</li>
-          <li>Single-GPU-owner FastAPI service with deadline scheduling, multi-tenant stack (Next.js 15, PG16, Qdrant, MinIO, Celery), and full CI.</li>
+          <li>Tiki crawler and co-annotated 13,412 Vietnamese book reviews from 2,009 products for overall sentiment and six aspects.</li>
+          <li>Fine-tuned PhoBERT/XLM-R with two-stage heads, class-balanced focal loss, and joint-label sampling for class imbalance.</li>
+          <li>Benchmarked eight models using duplicate-aware splits and validation-only selection; DVC pipelines and GitHub Actions quality gates.</li>
         </ul>
       </div>
       <div class="evidence"><span class="lbl">Evidence</span>
         <div class="metrics">
-          <div class="metric" style="height:calc(40*var(--u))"><b>0.6720</b><span>MSVD-Vi R@1<br>(+11.54 pp)</span></div>
-          <div class="metric" style="height:calc(40*var(--u))"><b>0.7537</b><span>Oracle ANLS<br>(Single: 0.90)</span></div>
-          <div class="metric" style="height:calc(40*var(--u))"><b>24.7 ms</b><span>warm search<br>HTTP P95</span></div>
+          <div class="metric w" style="height:calc(40*var(--u))"><b>0.7911</b><span>test F1-Combined<br>(PhoBERT + XLM-R)</span></div>
+          <div class="metric w" style="height:calc(40*var(--u))"><b>0.7090</b><span>test F1-Combined<br>(linear SVM)</span></div>
         </div>
       </div>
       <div class="foot">
-        <div class="tags"><span>SigLIP-2</span><span>Qwen3-VL</span><span>Qdrant</span><span>Next.js</span></div>
-        <a class="gh" href="https://github.com/nvtanphat/vietmedia-search" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> GitHub <svg class="ic arr" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <div class="tags"><span>PyTorch</span><span>Transformers</span><span>DVC</span><span>ONNX</span></div>
+        <a class="gh" href="https://github.com/nvtanphat/tiki-book-review-absa" target="_blank" rel="noopener"><svg class="logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg> GitHub <svg class="ic arr" viewBox="0 0 24 24" style="stroke-width:2.2"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
   </article>
@@ -1196,47 +1196,46 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
   </div>
 </section>
 
-<!-- Visual template for archived Project 04 (Vietnamese ABSA) used by Case Study modal -->
-<template id="vis-tpl-2">
-  <div class="vis" style="height:calc(286*var(--u))">
-    <svg class="wires" viewBox="0 0 320 286">
-      <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 9 5 0 9z" fill="#4a4743"/></marker></defs>
-      <path d="M74 64H84" marker-end="url(#a3)"/><path d="M152 64H162" marker-end="url(#a3)"/><path d="M238 64H248" marker-end="url(#a3)"/>
-      <g class="pk"><circle r="2.4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M42 64H280"/></circle></g>
+<!-- Visual template for archived Project 04 (VietMedia Search) — SVG architecture only, no image/GIF -->
+<template id="vis-tpl-3">
+  <div class="vis" style="height:calc(290*var(--u))">
+    <svg class="wires" viewBox="0 0 320 290">
+      <defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 9 5 0 9z" fill="#4a4743"/></marker></defs>
+      <path d="M68 114H78V64H88" marker-end="url(#a4)"/><path d="M68 114H78V146H88" marker-end="url(#a4)"/>
+      <path d="M188 64H196V114H204" marker-end="url(#a4)"/><path d="M188 146H196V114H204" marker-end="url(#a4)"/>
+      <path d="M254 114H264" marker-end="url(#a4)"/>
+      <g class="pk">
+        <circle r="2.3"><animateMotion dur="2.2s" repeatCount="indefinite" path="M68 114H78V64H88"/></circle>
+        <circle r="2.3"><animateMotion dur="2.2s" begin=".25s" repeatCount="indefinite" path="M68 114H78V146H88"/></circle>
+        <circle r="2.3"><animateMotion dur="2.2s" begin=".9s" repeatCount="indefinite" path="M188 64H196V114H204"/></circle>
+        <circle r="2.3"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M188 146H196V114H204"/></circle>
+        <circle r="2.3"><animateMotion dur="1.4s" begin="1.4s" repeatCount="indefinite" path="M254 114H264"/></circle>
+      </g>
     </svg>
-    <div class="abs fig" style="--x:10;--y:11;--w:182;--h:12">FIG.04 — DATA → ABSA_CORE → ENSEMBLE</div>
-    <div class="abs node lit" style="--x:10;--y:34;--w:64;--h:60;--ld:0s">
-      <svg class="ic" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-      Tiki Data<small style="font-size:calc(6.9*var(--u));line-height:1.15">13,412 reviews<br>2,009 books</small>
+    <div class="abs fig" style="--x:10;--y:11;--w:210;--h:12">FIG.04 — SIGLIP-2 + BM25 → QWEN3-VL → SERVE</div>
+    <div class="abs node lit" style="--x:10;--y:74;--w:58;--h:80;--ld:0s">
+      <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 13l5-5 4 4 3-3 6 6"/><path d="M8 21h8M12 17v4"/></svg>
+      Media<small style="font-size:calc(7*var(--u));line-height:1.2">Images · Video<br>EasyOCR</small>
     </div>
-    <div class="abs node lit" style="--x:86;--y:34;--w:66;--h:60;--ld:.5s">
-      <svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></svg>
-      absa_core<small style="font-size:calc(6.9*var(--u));line-height:1.15">NFC · Teencode<br>PyVi · 70/15/15</small>
+    <div class="abs node row lit" style="--x:88;--y:43;--w:100;--h:42;--ld:.5s">
+      <svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.6 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.6 3 8 3s8-1.34 8-3"/></svg><span>SigLIP-2<small>Dual-LoRA · Qdrant</small></span>
     </div>
-    <div class="abs node lit" style="--x:164;--y:34;--w:74;--h:60;--ld:1.1s">
+    <div class="abs node row lit" style="--x:88;--y:125;--w:100;--h:42;--ld:.5s">
+      <svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18M7 12h10M10 18h4"/></svg><span>Vi-BM25 + RRF<small>OCR · MinIO · PG</small></span>
+    </div>
+    <div class="abs node lit" style="--x:204;--y:74;--w:50;--h:80;--ld:1.1s">
       <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M12 7.6V12M12 12 6.6 17M12 12l5.4 5"/></svg>
-      PhoBERT+XLM-R<small style="font-size:calc(6.9*var(--u));line-height:1.15">8 models<br>0.7911 F1</small>
+      Qwen3-VL<small style="font-size:calc(6.9*var(--u));line-height:1.2">8B 4-bit<br>QLoRA</small>
     </div>
-    <div class="abs node lit" style="--x:250;--y:34;--w:60;--h:60;--ld:1.7s">
+    <div class="abs node lit" style="--x:264;--y:74;--w:46;--h:80;--ld:1.6s">
       <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-      ONNX INT8<small style="font-size:calc(6.9*var(--u));line-height:1.15">FastAPI +<br>Next.js 15</small>
+      T4 API<small style="font-size:calc(6.9*var(--u));line-height:1.2">Deadline<br>Scheduler</small>
     </div>
-    <div class="abs panel" style="--x:10;--y:106;--w:194;--h:166;overflow:hidden;padding:calc(6*var(--u)) calc(8*var(--u))">
-      <div style="font-size:calc(8.5*var(--u));font-weight:700;margin-bottom:calc(4*var(--u));color:var(--ink)">7-Target Output (6 Aspects)</div>
-      <table class="tb" style="font-size:calc(8.2*var(--u))">
-        <tr><td style="padding:calc(3*var(--u)) 0">Content</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
-        <tr><td style="padding:calc(3*var(--u)) 0">Physical</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
-        <tr><td style="padding:calc(3*var(--u)) 0">Packaging</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent neu" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Neutral</span></td></tr>
-        <tr><td style="padding:calc(3*var(--u)) 0">Delivery</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
-        <tr><td style="padding:calc(3*var(--u)) 0">Price</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent neg" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Negative</span></td></tr>
-        <tr><td style="padding:calc(3*var(--u)) 0">Service</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u));background:#f1f5f9;color:var(--muted)">Absent</span></td></tr>
-      </table>
-    </div>
-    <div class="abs panel" style="--x:212;--y:106;--w:98;--h:166;background:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:calc(10*var(--u))">
-      <div><div style="font-size:calc(7.2*var(--u));font-family:var(--mono);color:var(--muted)">BENCHMARK</div><div style="font-size:calc(15*var(--u));font-weight:700;color:var(--accent);margin-top:calc(2*var(--u))">0.7911</div><div style="font-size:calc(7.5*var(--u));color:var(--ink2)">F1-Combined</div></div>
-      <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(10.5*var(--u));font-weight:700">0.7090</div><div style="font-size:calc(7.3*var(--u));color:var(--ink2)">Linear SVM base</div></div>
-      <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(10*var(--u));font-weight:700">8 models</div><div style="font-size:calc(7.3*var(--u));color:var(--ink2)">PhoBERT + XLM-R</div></div>
-      <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(8*var(--u));font-family:var(--mono);font-weight:600">SHA-256 split</div><div style="font-size:calc(7*var(--u));color:var(--ink2)">zero leakage</div></div>
+    <div class="abs stats" style="--x:10;--y:224;--w:300;--h:48">
+      <div><b>0.6720</b><span>MSVD-Vi R@1</span></div>
+      <div><b>0.7537</b><span>Oracle ANLS</span></div>
+      <div><b>24.7 ms</b><span>Search P95</span></div>
+      <div><b>324/324</b><span>15m Stress</span></div>
     </div>
   </div>
 </template>
@@ -1624,7 +1623,7 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
         ['Unsafe AI transactions', [['p', 'An LLM that can change orders or refunds on its own is a risk.'], ['f', 'Separated <b>LLM proposals from execution</b> via <b>customer confirmation</b> and <b>risk-based approval</b>; <b>row locks and idempotent execution</b> prevented duplicate refunds in a <b>6-request concurrency test</b>.']]],
         ['Reply & tool verification', [['p', 'A fluent reply does not show that the right tool ran or that the database ended in the right state.'], ['f', 'Verified replies against tool outputs; in <b>16 scenarios</b>, <b>46/48 real-LLM runs passed</b>, with <b>51/51 correct required tool calls</b> and <b>zero unauthorized financial actions</b>.']]]],
       stack: ['Python', 'LangGraph', 'Gemini', 'MCP', 'FastAPI', 'PostgreSQL', 'React'] },
-    { slug: 'vietnamese-absa', category: 'NLP', featured: false, shotBase: 'project-3', repo: 'https://github.com/nvtanphat/tiki-book-review-absa', title: 'Vietnamese Aspect‑Based Sentiment Analysis', role: 'Team of 2', year: '2026',
+    { slug: 'vietnamese-absa', category: 'NLP', featured: true, repo: 'https://github.com/nvtanphat/tiki-book-review-absa', title: 'Vietnamese Aspect‑Based Sentiment Analysis', role: 'Team of 2', year: '2026',
       lead: 'Overall and six-aspect sentiment for Vietnamese book reviews, built on original data: a custom Tiki crawler and 13,412 co-annotated reviews.',
       fig: 'FIG.03 — illustrative output: one sentiment label per aspect',
       metrics: [['0.7911', 'test F1-Combined'], ['0.7090', 'linear SVM'], ['13,412', 'annotated reviews'], ['8', 'models benchmarked']],
@@ -1634,7 +1633,7 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
         ['Handling class imbalance', [['p', 'Rare sentiment classes and multi-aspect sparsity degrade prediction accuracy.'], ['f', 'Fine-tuned <b>PhoBERT/XLM-R</b> with <b>two-stage heads</b>, <b>class-balanced focal loss</b>, and <b>joint-label sampling</b> for class imbalance; ensemble test <b>F1-Combined: 0.7911</b> vs. 0.7090 (linear SVM).']]],
         ['Benchmarks & release gates', ['Benchmarked <b>eight models</b> using <b>duplicate-aware splits</b> and <b>validation-only selection</b>.', 'Built <b>DVC pipelines</b> and <b>GitHub Actions quality gates</b> to control model releases.']]],
       stack: ['Python', 'PyTorch', 'Transformers', 'Optuna', 'DVC', 'ONNX Runtime', 'FastAPI', 'Next.js'] },
-    { slug: 'vietmedia-search', category: 'Multimodal', featured: true, repo: 'https://github.com/nvtanphat/vietmedia-search', title: 'VietMedia Search: Multimodal Search & Grounded VQA', role: 'Solo', year: '2026',
+    { slug: 'vietmedia-search', category: 'Multimodal', featured: false, repo: 'https://github.com/nvtanphat/vietmedia-search', title: 'VietMedia Search: Multimodal Search & Grounded VQA', role: 'Solo', year: '2026',
       lead: 'Self-hosted Vietnamese multimodal search and citation-grounded Visual QA for images, infographics, and short video clips—running SigLIP-2 and 4-bit Qwen3-VL-8B concurrently on a single 16 GB Tesla T4 GPU.',
       fig: 'FIG.04 — SigLIP-2 Dual-LoRA + Vietnamese BM25/RRF → Qwen3-VL-8B QLoRA → Single-T4 Serving',
       metrics: [['0.6720', 'MSVD-Vi R@1 (+11.54 pp)'], ['0.7537', 'Oracle ANLS (Single: 0.9019)'], ['24.74 ms', 'warm HTTP search P95'], ['324/324', '15-min mixed stress (c=4)']],
