@@ -124,7 +124,7 @@ nav{height:calc(47*var(--u));display:flex;align-items:center;justify-content:spa
 .metric{grid-column:span 2;background:#ffffff;border:1px solid #e2ddd2;border-radius:calc(4*var(--u));height:calc(37*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 calc(6*var(--u))}
 .metric b{font-size:var(--fs-lg);font-weight:700;line-height:1.1}
 .metric.w{grid-column:span 3}
-.metric span{white-space:nowrap;font-size:var(--fs-sm);color:var(--ink2);text-align:center;line-height:1.15;margin-top:calc(1*var(--u))}
+.metric span{white-space:normal;font-size:calc(7.4*var(--t));color:var(--ink2);text-align:center;line-height:1.2;margin-top:calc(2*var(--u))}
 .foot{display:flex;align-items:center;justify-content:space-between;margin-top:calc(10*var(--u));padding-left:calc(3*var(--u))}
 .tags{display:flex;flex-wrap:wrap;gap:calc(5*var(--u))}
 .tags span{background:transparent;border:1px solid var(--line2);color:var(--ink2);font-size:var(--fs-sm);padding:calc(3*var(--u)) calc(8*var(--u));white-space:nowrap;border-radius:calc(3*var(--u))}
@@ -720,18 +720,18 @@ body::after{opacity:.035}
 .idx{font-family:var(--serif);font-style:italic;font-size:var(--fs-lg);font-weight:500;border-right-color:var(--line2)}
 .case-link{font-size:var(--fs-sm);font-weight:600;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--accent);padding-bottom:calc(2*var(--u))}
 .lbl{background:none!important;padding:0;border-radius:0;font-size:var(--fs-sm);font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-right:calc(9*var(--u))}
-.problem{color:var(--ink2);line-height:1.55}
-.built li{color:var(--ink2)}
+.problem{color:var(--ink2);line-height:1.45;font-size:calc(10*var(--t))}
+.built li{color:var(--ink2);line-height:1.38;font-size:calc(10*var(--t))}
 .built li::before{width:calc(8*var(--u));height:1px;border-radius:0;background:var(--gold);top:.75em;left:0}
 .evidence{align-items:center}
 .evidence .lbl{margin-top:0}
-.metric{background:none!important;border:0!important;border-left:1px solid var(--line2)!important;border-radius:0!important;align-items:flex-start;padding:0 calc(8*var(--u)) 0 calc(10*var(--u))}
+.metric{background:none!important;border:0!important;border-left:1px solid var(--line2)!important;border-radius:0!important;align-items:flex-start;height:auto!important;min-width:0;padding:calc(2*var(--u)) calc(6*var(--u)) calc(2*var(--u)) calc(8*var(--u))}
 .metric:hover{transform:none}
-.metric b{font-family:var(--serif);font-weight:500;font-size:var(--fs-h3);letter-spacing:-.01em;font-variant-numeric:lining-nums tabular-nums}
-.metric span{text-align:left;font-size:var(--fs-sm);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.3}
-.tags{gap:0}
-.tags span{background:none!important;border:0!important;padding:0!important;border-radius:0;font-size:var(--fs-sm);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.tags span+span::before{content:"·";margin:0 calc(5*var(--u));color:var(--line2)}
+.metric b{font-family:var(--serif);font-weight:600;font-size:calc(17*var(--t));letter-spacing:-.015em;font-variant-numeric:lining-nums tabular-nums}
+.metric span{text-align:left;font-size:calc(7.2*var(--t));letter-spacing:.02em;text-transform:uppercase;color:var(--muted);line-height:1.25;overflow-wrap:break-word}
+.tags{gap:0;flex-wrap:nowrap;min-width:0}
+.tags span{background:none!important;border:0!important;padding:0!important;border-radius:0;font-size:calc(8*var(--t));letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tags span+span::before{content:"·";margin:0 calc(4*var(--u));color:var(--line2)}
 .gh{font-size:var(--fs-sm);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .gh .logo{width:calc(13*var(--u));height:calc(13*var(--u))}
 .hs-end{border-style:solid;border-color:var(--line);border-radius:calc(2*var(--u))}
