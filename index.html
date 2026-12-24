@@ -176,7 +176,7 @@ nav{height:calc(47*var(--u));display:flex;align-items:center;justify-content:spa
 .skills h5 svg{width:calc(15*var(--u));height:calc(15*var(--u));color:var(--blue)}
 .skill-pills{display:flex;flex-wrap:wrap;gap:calc(4*var(--u));margin-top:calc(8*var(--u))}
 .skill-pills span{font-size:calc(8.6*var(--t));font-weight:500;line-height:1.25;padding:calc(2.5*var(--u)) calc(6.5*var(--u));border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink2)}
-.skill-used{display:flex;flex-wrap:wrap;align-items:center;gap:calc(4*var(--u));padding-top:calc(8*var(--u));border-top:1px solid var(--line);font-size:calc(7.6*var(--t));font-family:var(--mono);color:var(--muted)}
+.skill-used{display:flex;flex-wrap:wrap;align-items:center;gap:calc(4*var(--u));margin-top:auto;padding-top:calc(8*var(--u));border-top:1px solid var(--line);font-size:calc(7.6*var(--t));font-family:var(--mono);color:var(--muted)}
 .skill-used button{background:var(--accent-soft);border:1px solid #bfdbfe;border-radius:999px;padding:calc(1.5*var(--u)) calc(6*var(--u));font:600 calc(7.6*var(--t)) var(--sans);color:var(--accent);cursor:pointer;transition:background .15s,color .15s}
 .skill-used button:hover{background:var(--accent);color:#fff}
 .role-fit{display:flex;flex-wrap:wrap;gap:calc(6*var(--u));margin-top:calc(10*var(--u))}
@@ -453,7 +453,7 @@ html.cs-lock{overflow:hidden}
 .cs-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(120*var(--U)),1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-top:calc(34*var(--u))}
 .cs-metrics div{padding:calc(16*var(--u)) calc(10*var(--u)) calc(16*var(--u)) calc(5*var(--u));min-width:0}
 .cs-metrics div+div{border-left:1px solid var(--line);padding-left:calc(14*var(--u))}
-.cs-metrics b{display:block;font-size:calc(26*var(--t));white-space:nowrap;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1}
+.cs-metrics b{display:block;font-size:calc(21*var(--t));white-space:nowrap;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
 .cs-metrics span{display:block;margin-top:calc(6*var(--u));font-family:var(--mono);font-size:calc(8.5*var(--t));color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
 .cs-note{font-size:calc(10.5*var(--t));color:var(--muted);margin-top:calc(10*var(--u));padding-left:calc(5*var(--u))}
 .cs-secs{margin-top:calc(36*var(--u))}
@@ -512,7 +512,7 @@ html.cs-lock{overflow:hidden}
   .cs{overflow-x:hidden}
   .cs-in{width:100%;padding:0 16px}
   .cs-sec,.cs-stack{grid-template-columns:1fr;gap:10px}
-  .cs-head h1{font-size:clamp(24px, 7.2vw, 32px);overflow-wrap:break-word}
+  .cs-head h1{font-size:clamp(22px, 6.2vw, 32px);overflow-wrap:normal;word-break:normal}
   .cs-next{padding:20px}
   .cs-next b{font-size:21px}
   .cs-metrics b{font-size:28px}
@@ -848,8 +848,10 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
   :root{--u: calc(min(100vw - 32px, 600px) / 330); --t: 1.32px; --U: calc(min(100vw - 32px, 600px) / 330)}
   .page{width:100%;max-width:680px;padding:0 16px}
   nav{height:auto;padding:12px 2px;flex-wrap:wrap;gap:8px}
-  .nav-links a{margin-left:14px}
-  .nav-links .btn{margin-left:14px}
+  .nav-links{flex-wrap:wrap;gap:6px 12px;width:100%;justify-content:flex-start}
+  .nav-links a{margin-left:0}
+  .nav-links .btn{margin-left:0}
+  .sec-head .aside{white-space:normal!important;width:100%!important}
   .hero{height:auto;margin-top:26px;display:flex;flex-direction:column-reverse;gap:24px}
   .hero-left{width:100%;padding:0}
   .lead{width:100%}
@@ -1148,24 +1150,24 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
       </div>
       <div class="abs node lit" style="--x:164;--y:34;--w:74;--h:60;--ld:1.1s">
         <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M12 7.6V12M12 12 6.6 17M12 12l5.4 5"/></svg>
-        PhoBERT+XLM-R<small style="font-size:calc(6.9*var(--u));line-height:1.15">8 models<br>0.7911 F1</small>
+        <span style="font-size:calc(7.6*var(--u));line-height:1.1">PhoBERT<br>+ XLM-R</span><small style="font-size:calc(6.7*var(--u));line-height:1.1">0.7911 F1</small>
       </div>
       <div class="abs node lit" style="--x:250;--y:34;--w:60;--h:60;--ld:1.7s">
         <svg class="ic" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
         ONNX INT8<small style="font-size:calc(6.9*var(--u));line-height:1.15">FastAPI +<br>Next.js 15</small>
       </div>
-      <div class="abs panel" style="--x:10;--y:106;--w:194;--h:166;overflow:hidden;padding:calc(6*var(--u)) calc(8*var(--u))">
-        <div style="font-size:calc(8.5*var(--u));font-weight:700;margin-bottom:calc(4*var(--u));color:var(--ink)">7-Target Output (6 Aspects)</div>
-        <table class="tb" style="font-size:calc(8.2*var(--u))">
-          <tr><td style="padding:calc(3*var(--u)) 0">Content</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
-          <tr><td style="padding:calc(3*var(--u)) 0">Physical</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
-          <tr><td style="padding:calc(3*var(--u)) 0">Packaging</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent neu" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Neutral</span></td></tr>
-          <tr><td style="padding:calc(3*var(--u)) 0">Delivery</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Positive</span></td></tr>
-          <tr><td style="padding:calc(3*var(--u)) 0">Price</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent neg" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u))">Negative</span></td></tr>
-          <tr><td style="padding:calc(3*var(--u)) 0">Service</td><td style="padding:calc(3*var(--u)) 0;text-align:right"><span class="sent" style="display:inline-block;width:calc(62*var(--u));font-size:calc(7.5*var(--u));background:#f1f5f9;color:var(--muted)">Absent</span></td></tr>
+      <div class="abs panel" style="--x:10;--y:104;--w:194;--h:172;overflow:hidden;padding:calc(5*var(--u)) calc(8*var(--u))">
+        <div style="font-size:calc(8.2*var(--u));font-weight:700;margin-bottom:calc(3*var(--u));color:var(--ink)">7-Target Output (6 Aspects)</div>
+        <table class="tb" style="font-size:calc(8*var(--u))">
+          <tr><td style="padding:calc(2.2*var(--u)) 0">Content</td><td style="padding:calc(2.2*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(60*var(--u));font-size:calc(7.2*var(--u))">Positive</span></td></tr>
+          <tr><td style="padding:calc(2.2*var(--u)) 0">Physical</td><td style="padding:calc(2.2*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(60*var(--u));font-size:calc(7.2*var(--u))">Positive</span></td></tr>
+          <tr><td style="padding:calc(2.2*var(--u)) 0">Packaging</td><td style="padding:calc(2.2*var(--u)) 0;text-align:right"><span class="sent neu" style="display:inline-block;width:calc(60*var(--u));font-size:calc(7.2*var(--u))">Neutral</span></td></tr>
+          <tr><td style="padding:calc(2.2*var(--u)) 0">Delivery</td><td style="padding:calc(2.2*var(--u)) 0;text-align:right"><span class="sent pos" style="display:inline-block;width:calc(60*var(--u));font-size:calc(7.2*var(--u))">Positive</span></td></tr>
+          <tr><td style="padding:calc(2.2*var(--u)) 0">Price</td><td style="padding:calc(2.2*var(--u)) 0;text-align:right"><span class="sent neg" style="display:inline-block;width:calc(60*var(--u));font-size:calc(7.2*var(--u))">Negative</span></td></tr>
+          <tr><td style="padding:calc(2.2*var(--u)) 0">Service</td><td style="padding:calc(2.2*var(--u)) 0;text-align:right"><span class="sent" style="display:inline-block;width:calc(60*var(--u));font-size:calc(7.2*var(--u));background:#f1f5f9;color:var(--muted)">Absent</span></td></tr>
         </table>
       </div>
-      <div class="abs panel" style="--x:212;--y:106;--w:98;--h:166;background:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:calc(10*var(--u))">
+      <div class="abs panel" style="--x:212;--y:104;--w:98;--h:172;background:#ffffff;display:flex;flex-direction:column;justify-content:space-between;padding:calc(10*var(--u))">
         <div><div style="font-size:calc(7.2*var(--u));font-family:var(--mono);color:var(--muted)">BENCHMARK</div><div style="font-size:calc(15*var(--u));font-weight:700;color:var(--accent);margin-top:calc(2*var(--u))">0.7911</div><div style="font-size:calc(7.5*var(--u));color:var(--ink2)">F1-Combined</div></div>
         <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(10.5*var(--u));font-weight:700">0.7090</div><div style="font-size:calc(7.3*var(--u));color:var(--ink2)">Linear SVM base</div></div>
         <div style="border-top:1px solid var(--line);padding-top:calc(6*var(--u))"><div style="font-size:calc(10*var(--u));font-weight:700">8 models</div><div style="font-size:calc(7.3*var(--u));color:var(--ink2)">PhoBERT + XLM-R</div></div>
@@ -1320,7 +1322,7 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
 <div class="cs" id="cs" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="cs-title" aria-hidden="true">
   <div class="cs-bar">
     <div class="cs-in cs-bar-in">
-      <button class="cs-btn cs-back" data-cs="close"><span>←</span> All projects</button>
+      <button class="cs-btn cs-back" data-cs="archive"><span>←</span> All projects</button>
       <span class="cs-count">CASE STUDY <b>01</b> / 04</span>
       <div class="cs-ctrl">
         <button class="cs-btn cs-sq" data-cs="prev" aria-label="Previous project">←</button>
@@ -1688,7 +1690,6 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
     }
     countEl.textContent = pad(i);
     cs.scrollTop = 0; prog.style.transform = 'scaleX(0)';
-    setTimeout(() => $$('.cs-metrics b', body).forEach(b => window.countUp && window.countUp(b)), 650);
   };
 
   const show = i => {
@@ -1802,6 +1803,7 @@ footer b{font-family:var(--sans);font-size:calc(12*var(--t));font-weight:600;let
     const a = e.target.closest('[data-cs]'); if (!a) return;
     const act = a.dataset.cs;
     if (act === 'close') close();
+    if (act === 'archive') { close(); openArc(); }
     if (act === 'next') open(cur + 1, 'replace');
     if (act === 'prev') open(cur - 1, 'replace');
   });
