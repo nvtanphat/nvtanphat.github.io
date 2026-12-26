@@ -575,7 +575,7 @@ html.touch .vis.has-gif:not(.playing) .h-touch{display:inline}
   #work{margin-top:0}
   .s-info,.s-end{min-height:100vh;padding-top:calc(47*var(--U))}
   .screen-in{margin:auto 0}
-  .s-info .screen-in{padding:calc(4*var(--u)) 0}
+  .s-info .screen-in{padding:calc(2*var(--u)) 0}.s-info .sec-head h2{font-size:calc(24*var(--t))}.s-info .skills>div{gap:calc(4*var(--u));padding:calc(6*var(--u)) calc(9*var(--u))}.s-info .skill-head{display:flex;align-items:center;justify-content:space-between;gap:calc(6*var(--u));flex-wrap:wrap}.s-info .skill-used{margin-top:0;padding-top:0;border-top:0;font-size:calc(7*var(--t))}.s-info .skill-pills{margin-top:calc(4*var(--u));gap:calc(3*var(--u))}.s-info .skill-pills span{font-size:calc(7.6*var(--t));padding:calc(1.5*var(--u)) calc(5*var(--u))}.s-info .paper{padding:calc(5*var(--u)) 0;margin-top:calc(6*var(--u))}.s-info .paper h4{font-size:calc(11.5*var(--t));line-height:1.25}.s-info .paper p,.s-info .paper p.au{font-size:calc(8.6*var(--t));margin-top:calc(1.5*var(--u))}.s-info .paper .pi{width:calc(52*var(--u))}.s-info .paper .pi svg{width:calc(20*var(--u));height:calc(20*var(--u))}
   .s-info #skills{border-top:0!important;padding-top:0!important;margin-top:0!important}
   .s-info .skills{border-bottom:0}
   .s-end .screen-in{padding-top:calc(10*var(--u))}
@@ -1233,24 +1233,20 @@ footer b{font-family:var(--sans);font-size:var(--fs-body);font-weight:600;letter
   </div>
   <div class="skills">
     <div data-r style="--d:0">
-      <div><h5><svg class="ic" viewBox="0 0 24 24" style="stroke-width:2"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6M14 4l-4 16"/></svg>Programming &amp; Data</h5>
-      <div class="skill-pills"><span>Python</span><span>SQL</span><span>TypeScript</span><span>NumPy</span><span>Pandas</span></div></div>
-      <div class="skill-used">Used in:<button type="button" data-open="0">OCOP</button><button type="button" data-open="1">Support</button><button type="button" data-open="2">ABSA</button></div>
+      <div class="skill-head"><h5><svg class="ic" viewBox="0 0 24 24" style="stroke-width:2"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6M14 4l-4 16"/></svg>Programming &amp; Data</h5><div class="skill-used"><button type="button" data-open="0">OCOP</button><button type="button" data-open="1">Support</button><button type="button" data-open="2">ABSA</button></div></div>
+      <div class="skill-pills"><span>Python</span><span>SQL</span><span>TypeScript</span><span>NumPy</span><span>Pandas</span></div>
     </div>
     <div data-r style="--d:110">
-      <div><h5><svg class="ic" viewBox="0 0 24 24" style="stroke-width:2"><circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M12 7.6V12M12 12 6.6 17M12 12l5.4 5"/></svg>ML &amp; VLM</h5>
-      <div class="skill-pills"><span>PyTorch</span><span>Transformers</span><span>PEFT (LoRA/QLoRA)</span><span>bitsandbytes</span><span>SigLIP-2</span><span>Qwen3-VL</span><span>EasyOCR</span><span>VietOCR</span><span>Computer Vision</span></div></div>
-      <div class="skill-used">Used in:<button type="button" data-open="0">OCOP</button><button type="button" data-open="2">ABSA</button><button type="button" data-open="3">VietMedia</button></div>
+      <div class="skill-head"><h5><svg class="ic" viewBox="0 0 24 24" style="stroke-width:2"><circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M12 7.6V12M12 12 6.6 17M12 12l5.4 5"/></svg>ML &amp; VLM</h5><div class="skill-used"><button type="button" data-open="0">OCOP</button><button type="button" data-open="2">ABSA</button><button type="button" data-open="3">VietMedia</button></div></div>
+      <div class="skill-pills"><span>PyTorch</span><span>Transformers</span><span>PEFT (LoRA/QLoRA)</span><span>bitsandbytes</span><span>SigLIP-2</span><span>Qwen3-VL</span><span>EasyOCR</span><span>VietOCR</span><span>Computer Vision</span></div>
     </div>
     <div data-r style="--d:220">
-      <div><h5><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>AI &amp; Retrieval</h5>
-      <div class="skill-pills"><span>LLM</span><span>RAG</span><span>Prompt Engineering</span><span>LangGraph</span><span>MCP</span><span>GraphRAG</span><span>BM25</span><span>RRF</span><span>Reranking</span><span>Qdrant</span></div></div>
-      <div class="skill-used">Used in:<button type="button" data-open="0">OCOP</button><button type="button" data-open="1">Support</button><button type="button" data-open="3">VietMedia</button></div>
+      <div class="skill-head"><h5><svg class="ic" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>AI &amp; Retrieval</h5><div class="skill-used"><button type="button" data-open="0">OCOP</button><button type="button" data-open="1">Support</button><button type="button" data-open="3">VietMedia</button></div></div>
+      <div class="skill-pills"><span>LLM</span><span>RAG</span><span>Prompt Engineering</span><span>LangGraph</span><span>MCP</span><span>GraphRAG</span><span>BM25</span><span>RRF</span><span>Reranking</span><span>Qdrant</span></div>
     </div>
     <div data-r style="--d:330">
-      <div><h5><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>Backend &amp; MLOps</h5>
-      <div class="skill-pills"><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span><span>ONNX Runtime</span><span>Docker</span><span>Git</span><span>GitHub Actions (CI/CD)</span><span>DVC</span><span>pytest</span><span>Next.js</span><span>React</span></div></div>
-      <div class="skill-used">Used in:<button type="button" data-open="0">OCOP</button><button type="button" data-open="1">Support</button><button type="button" data-open="2">ABSA</button><button type="button" data-open="3">VietMedia</button></div>
+      <div class="skill-head"><h5><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="7" rx="1.5"/><rect x="3" y="14" width="18" height="7" rx="1.5"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>Backend &amp; MLOps</h5><div class="skill-used"><button type="button" data-open="0">OCOP</button><button type="button" data-open="1">Support</button><button type="button" data-open="2">ABSA</button><button type="button" data-open="3">VietMedia</button></div></div>
+      <div class="skill-pills"><span>FastAPI</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span><span>ONNX Runtime</span><span>Docker</span><span>Git</span><span>GitHub Actions (CI/CD)</span><span>DVC</span><span>pytest</span><span>Next.js</span><span>React</span></div>
     </div>
   </div>
 </section>
