@@ -823,7 +823,7 @@ footer b{font-family:var(--sans);font-size:var(--fs-body);font-weight:600;letter
 .arc-f:hover{border-color:var(--accent);color:var(--accent)}
 .arc-f.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .arc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.arc-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .2s}
+.arc-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .2s}.arc-thumb{width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff}.arc-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .35s var(--ease)}.arc-card:hover .arc-thumb img{transform:scale(1.025)}
 .arc-card:hover{border-color:var(--line2);background:#fff;box-shadow:0 10px 24px -18px rgba(15,23,42,.2)}
 .arc-meta{display:flex;align-items:center;gap:8px;font:500 11.5px var(--mono);color:var(--muted)}
 .arc-badge{padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:600 10.5px var(--sans);border:1px solid #bfdbfe}
@@ -1608,7 +1608,7 @@ footer b{font-family:var(--sans);font-size:var(--fs-body);font-weight:600;letter
 
   /* ---------- case study data (from CV) ---------- */
   const CASES = [
-    { slug: 'legal-graphrag', category: 'RAG / Agents', featured: true, repo: 'https://github.com/nvtanphat/ocop-rag', title: 'OCOP – Agentic Legal GraphRAG', role: 'Solo', year: '2026',
+    { slug: 'legal-graphrag', category: 'RAG / Agents', featured: true, shotBase: 'project-1', repo: 'https://github.com/nvtanphat/ocop-rag', title: 'OCOP – Agentic Legal GraphRAG', role: 'Solo', year: '2026',
       lead: 'A Vietnamese legal QA system over 583 PDF pages (315 scanned) using a temporal knowledge graph, hybrid search with RRF and ONNX reranking, coverage grading, and fail-closed claim verification.',
       fig: 'FIG.01 — OCR’d PDFs → temporal GraphRAG + 3-tier routing → fail-closed claim check',
       metrics: [['99%', 'Recall@5 (R@10: 100%)'], ['0.848', 'MRR (Top-1: 75%)'], ['77/80', 'router scope (96.3%)'], ['31/32', 'router slot (96.9%)']],
@@ -1619,7 +1619,7 @@ footer b{font-family:var(--sans);font-size:var(--fs-body);font-weight:600;letter
         ['Evidence recovery & fail-closed verification', [['p', 'An answer can state a legal score, negation, or star rating that the cited sources do not support.'], ['f', 'Recovered missing evidence using <b>coverage grading</b> and rejected unsupported legal claims via <b>fail-closed verification</b>; linked citations to original <b>PDF pages and bounding boxes</b>.']]],
         ['Evaluation suites', ['<b>Retrieval (100 queries):</b> Top-1 75%, MRR 0.848, Recall@3 94%, Recall@5 99%, Recall@10 100%.', '<b>Router (80 cases, deterministic + semantic):</b> Scope 77/80 (96.25%), Slot 31/32 (96.88%), Intent 65/80 (81.25%).', 'Built additional gold sets for citation (60), session memory (50), multihop (25), and out-of-scope abstention (20).']]],
       stack: ['Python', 'LangGraph', 'VietOCR', 'Qdrant', 'Redis', 'PostgreSQL', 'Celery', 'ONNX Runtime', 'FastAPI'] },
-    { slug: 'support-agent', category: 'RAG / Agents', featured: true, repo: 'https://github.com/nvtanphat/ShopSupport-AI', title: 'Transaction‑Safe Customer Support Agent', role: 'Solo', year: '2026',
+    { slug: 'support-agent', category: 'RAG / Agents', featured: true, shotBase: 'project-2', repo: 'https://github.com/nvtanphat/ShopSupport-AI', title: 'Transaction‑Safe Customer Support Agent', role: 'Solo', year: '2026',
       lead: 'A 5-node LangGraph agent with 11 tools (10 via MCP) for order lookup, cancellations, and returns—separating LLM proposals from execution with confirmations and PostgreSQL row locks.',
       fig: 'FIG.02 — the LLM only proposes; the backend executes after customer confirmation',
       metrics: [['46/48', 'passed (16 scenarios)'], ['51/51', 'correct tool calls'], ['0.982', 'policy Recall@4'], ['20/20', 'OOS rejected']],
@@ -1629,7 +1629,7 @@ footer b{font-family:var(--sans);font-size:var(--fs-body);font-weight:600;letter
         ['Unsafe AI transactions', [['p', 'An LLM that can change orders or refunds on its own is a risk.'], ['f', 'Separated <b>LLM proposals from execution</b> via <b>customer confirmation</b> and <b>risk-based approval</b>; <b>row locks and idempotent execution</b> prevented duplicate refunds in a <b>6-request concurrency test</b>.']]],
         ['Reply & tool verification', [['p', 'A fluent reply does not show that the right tool ran or that the database ended in the right state.'], ['f', 'Verified replies against tool outputs; in <b>16 scenarios</b>, <b>46/48 real-LLM runs passed</b>, with <b>51/51 correct required tool calls</b> and <b>zero unauthorized financial actions</b>.']]]],
       stack: ['Python', 'LangGraph', 'Gemini', 'MCP', 'FastAPI', 'PostgreSQL', 'React'] },
-    { slug: 'vietnamese-absa', category: 'NLP', featured: true, repo: 'https://github.com/nvtanphat/tiki-book-review-absa', title: 'Vietnamese Aspect‑Based Sentiment Analysis', role: 'Team of 2', year: '2026',
+    { slug: 'vietnamese-absa', category: 'NLP', featured: true, shotBase: 'project-3', repo: 'https://github.com/nvtanphat/tiki-book-review-absa', title: 'Vietnamese Aspect‑Based Sentiment Analysis', role: 'Team of 2', year: '2026',
       lead: 'Overall and six-aspect sentiment for Vietnamese book reviews, built on original data: a custom Tiki crawler and 13,412 co-annotated reviews.',
       fig: 'FIG.03 — illustrative output: one sentiment label per aspect',
       metrics: [['0.7911', 'test F1-Combined'], ['0.7090', 'linear SVM'], ['13,412', 'annotated reviews'], ['8', 'models benchmarked']],
@@ -1639,7 +1639,7 @@ footer b{font-family:var(--sans);font-size:var(--fs-body);font-weight:600;letter
         ['Fine-tuning & focal loss', [['p', 'Rare sentiment classes and multi-aspect sparsity degrade prediction accuracy.'], ['f', 'Fine-tuned <b>PhoBERT, XLM-R, and ViT5 + LoRA</b> with <b>focal loss</b>; ensemble reached <b>0.7911 test F1-Combined</b> vs. <b>0.7090</b> (Linear SVM).']]],
         ['Benchmarks & release automation', ['Benchmarked <b>8 models</b> using <b>duplicate-aware splits</b>.', 'Automated releases with <b>DVC, MLflow, CI quality gates, and ONNX export</b>.']]],
       stack: ['Python', 'PyTorch', 'Transformers', 'PEFT/LoRA', 'Optuna', 'DVC', 'MLflow', 'ONNX Runtime', 'FastAPI', 'Next.js'] },
-    { slug: 'vietmedia-search', category: 'Multimodal', featured: false, repo: 'https://github.com/nvtanphat/vietmedia-search', title: 'VietMedia Search – Multimodal Search & Visual QA', role: 'Solo', year: '2026',
+    { slug: 'vietmedia-search', category: 'Multimodal', featured: false, shotBase: 'project-4', repo: 'https://github.com/nvtanphat/vietmedia-search', title: 'VietMedia Search – Multimodal Search & Visual QA', role: 'Solo', year: '2026',
       lead: 'Self-hosted Vietnamese image, video, and audio search/QA engine running on one 16 GB T4 GPU—serving warm search at 99.45 ms P95 with zero paid APIs.',
       fig: 'FIG.04 — SigLIP-2 Dual-LoRA + Whisper/CLAP → Qwen3-VL-Reranker-2B → QLoRA VQA',
       metrics: [['0.5450', 'OpenViIC R@1 (+15.06 pp)'], ['0.6949', 'MSVD-Vi R@1 (+2.29 pp)'], ['0.6769', 'RAG ANLS (+10.65 pp)'], ['99.45 ms', 'warm search P95']],
@@ -1763,6 +1763,7 @@ footer b{font-family:var(--sans);font-size:var(--fs-body);font-weight:600;letter
       .filter(({ c }) => arcCat === 'All' || c.category === arcCat)
       .map(({ c, idx }) => `
         <article class="arc-card">
+          ${c.shotBase ? `<div class="arc-thumb"><img src="${c.shotBase}.webp" alt="${c.title}" loading="lazy"></div>` : ''}
           <div class="arc-meta">
             <span>${pad(idx)} · ${c.role} · ${c.year}</span>
             ${c.featured ? '<span class="arc-badge">Featured</span>' : `<span class="arc-badge" style="background:#f1f5f9;color:var(--ink2);border-color:var(--line)">${c.category}</span>`}
