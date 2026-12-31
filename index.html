@@ -426,36 +426,33 @@ nav.stuck::before {
 /* ==========================================================================
    Selected Work — Horizontal Showcase (Desktop Scroll-Linked / Mobile Swipe)
    ========================================================================== */
-#work { scroll-margin-top: var(--nav-h); }
+#work { scroll-margin-top: 0; }
 .hs {
   position: relative;
-  margin-top: clamp(20px, 3vw, 36px);
+  margin-top: clamp(16px, 2.5vw, 32px);
   --u: min(var(--U), calc((100vh - 210px) / 316));
 }
 .hs-sticky {
   position: sticky;
   top: 0;
   height: 100vh;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
+  width: 100%;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: calc(var(--nav-h) + 12px) 0 24px;
+  justify-content: flex-start;
+  padding: calc(var(--nav-h) + clamp(14px, 2.6vh, 34px)) 0 18px;
 }
 .hs-wrap {
   width: 100%;
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 0 var(--gutter);
+  flex: none;
 }
 .hs-rail {
   position: relative;
   display: flex;
   align-items: center;
   gap: 22px;
-  margin-top: 20px;
+  margin-top: clamp(10px, 1.8vh, 20px);
   padding-bottom: 10px;
 }
 .hs-tab {
@@ -492,7 +489,7 @@ nav.stuck::before {
   z-index: 2;
 }
 .arc-btn {
-  margin-left: auto;
+  margin-left: 0;
   background: none;
   border: 1px solid var(--line2);
   border-radius: var(--radius-sm);
@@ -510,6 +507,7 @@ nav.stuck::before {
   background: var(--paper);
 }
 .hs-hint {
+  margin-left: auto;
   font-family: var(--mono);
   font-size: var(--fs-xs);
   color: var(--muted);
@@ -533,32 +531,32 @@ nav.stuck::before {
   transform: scaleX(0);
 }
 
-.hs-view { margin-top: clamp(20px, 2.6vw, 30px); }
+.hs-view {
+  margin-top: clamp(14px, 2.2vh, 26px);
+  width: 100%;
+  overflow: hidden;
+}
 .hs-track {
   position: relative;
   display: flex;
-  align-items: stretch;
-  gap: clamp(32px, 4vw, 56px);
-  width: max-content;
-  padding: 4px max(var(--gutter), calc(50vw - (var(--container) / 2 - var(--gutter)))) 8px;
+  align-items: flex-start;
+  gap: 48px;
+  width: 100%;
+  padding: 2px 0 8px;
   will-change: transform;
 }
 .hs-panel {
   position: relative;
-  flex: none;
-  width: min(calc(100vw - 2 * var(--gutter)), calc(var(--container) - 2 * var(--gutter)));
+  flex: 0 0 100%;
+  width: 100%;
   display: grid;
-  grid-template-columns: minmax(340px, 1.04fr) minmax(0, 1fr);
+  grid-template-columns: minmax(320px, 1.04fr) minmax(0, 1fr);
   gap: clamp(24px, 3.6vw, 52px);
   align-items: start;
 }
 @media (min-width: 861px) {
-  .hs-panel, .hs-end { transition: opacity 280ms var(--ease); }
+  .hs-panel, .hs-end { transition: opacity 260ms var(--ease); }
   .hs-panel:not(.is-active), .hs-end:not(.is-active) { opacity: 0; pointer-events: none; }
-  .hs-view {
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 calc(50vw - (var(--container) / 2) + 8px), #000 calc(50vw + (var(--container) / 2) - 8px), transparent 100%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 calc(50vw - (var(--container) / 2) + 8px), #000 calc(50vw + (var(--container) / 2) - 8px), transparent 100%);
-  }
 }
 
 /* Visual frame (Demo screenshot + Architecture SVG) */
@@ -566,6 +564,7 @@ nav.stuck::before {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 13.4;
+  max-height: calc(100vh - var(--nav-h) - 210px);
   container-type: size;
   display: flex;
   align-items: center;
@@ -935,21 +934,21 @@ html.touch .vis.has-gif:not(.playing) .h-touch { display: inline; }
   margin-right: 8px;
 }
 .problem {
-  font-size: var(--fs-body);
-  line-height: 1.55;
+  font-size: clamp(0.875rem, 1.05vw, 0.9375rem);
+  line-height: 1.48;
   color: var(--ink2);
-  margin-top: 16px;
+  margin-top: clamp(10px, 1.5vh, 16px);
 }
-.built { margin-top: 16px; }
-.built ul { list-style: none; margin-top: 6px; }
+.built { margin-top: clamp(10px, 1.5vh, 16px); }
+.built ul { list-style: none; margin-top: 5px; }
 .built li {
   position: relative;
   padding-left: 14px;
-  font-size: 0.875rem;
-  line-height: 1.55;
+  font-size: clamp(0.8125rem, 0.98vw, 0.875rem);
+  line-height: 1.46;
   color: var(--ink2);
 }
-.built li + li { margin-top: 6px; }
+.built li + li { margin-top: 5px; }
 .built li::before {
   content: "";
   position: absolute;
@@ -964,8 +963,8 @@ html.touch .vis.has-gif:not(.playing) .h-touch { display: inline; }
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  margin-top: 18px;
-  padding-top: 14px;
+  margin-top: clamp(12px, 1.7vh, 18px);
+  padding-top: clamp(10px, 1.4vh, 14px);
   border-top: 1px solid var(--line);
 }
 .evidence .lbl { margin-top: 4px; margin-right: 0; flex: none; }
@@ -1006,8 +1005,8 @@ html.touch .vis.has-gif:not(.playing) .h-touch { display: inline; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-top: 18px;
-  padding-top: 14px;
+  margin-top: clamp(12px, 1.7vh, 18px);
+  padding-top: clamp(10px, 1.4vh, 14px);
   border-top: 1px solid var(--line);
 }
 .tags { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 0; min-width: 0; }
@@ -1030,11 +1029,12 @@ html.touch .vis.has-gif:not(.playing) .h-touch { display: inline; }
 
 /* End-of-track Archive card */
 .hs-end {
-  flex: none;
-  width: 300px;
+  flex: 0 0 100%;
+  width: 100%;
+  min-height: 280px;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 28px 24px;
+  border-radius: var(--radius-lg);
+  padding: clamp(32px, 4vw, 52px) clamp(28px, 4vw, 48px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1043,14 +1043,14 @@ html.touch .vis.has-gif:not(.playing) .h-touch { display: inline; }
 }
 .hs-end .fig { font-size: var(--fs-xs); max-width: none; }
 .hs-end h3 {
-  font-size: 1.5rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.025em;
-  line-height: 1.18;
+  line-height: 1.16;
   color: var(--ink);
 }
-.hs-end p { font-size: var(--fs-sm); color: var(--ink2); line-height: 1.55; }
-.hs-end-acts { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 4px; }
+.hs-end p { font-size: var(--fs-body); color: var(--ink2); line-height: 1.6; max-width: 56ch; }
+.hs-end-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
 .hs-end .btn { height: 34px; padding: 0 14px; font-size: var(--fs-sm); }
 .hs-end .btn .logo { width: 14px; height: 14px; }
 
@@ -1195,7 +1195,7 @@ html.touch .vis.has-gif:not(.playing) .h-touch { display: inline; }
   font-size: var(--fs-xs);
   color: var(--muted);
 }
-.role-fit span + span::before { content: "·"; margin: 0 8px; color: var(--line2); }
+.role-fit span:not(:last-child)::after { content: ","; margin-right: 6px; color: var(--muted); }
 
 .edu {
   border-left: 1px solid var(--line);
@@ -1855,7 +1855,8 @@ html.cs-lock { overflow: hidden; }
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
-  .vis { aspect-ratio: 16 / 14.5; }
+  .vis { aspect-ratio: 16 / 14.5; max-height: none; }
+  .hs-end { min-height: 0; padding: 28px 22px; }
   .arch-inner {
     --u: min(calc(96cqi / 320), calc(96cqh / 312));
     width: calc(320 * var(--u));
@@ -2028,8 +2029,8 @@ html.cs-lock { overflow: hidden; }
         <button class="hs-tab is-on" role="tab" aria-selected="true" data-i="0"><span>01</span>OCOP Legal GraphRAG</button>
         <button class="hs-tab" role="tab" aria-selected="false" data-i="1"><span>02</span>Support Agent</button>
         <button class="hs-tab" role="tab" aria-selected="false" data-i="2"><span>03</span>Sentiment Analysis</button>
+        <span class="hs-hint">Scroll <i>→</i></span>
         <button type="button" class="arc-btn" data-archive>All projects (04) →</button>
-        <span class="hs-hint" >Scroll <i>→</i></span>
         <div class="hs-line"><div class="hs-fill"></div></div>
       </div>
     </div>
@@ -2459,7 +2460,7 @@ html.cs-lock { overflow: hidden; }
     if (!desk.matches) { hs.style.height = ''; track.style.transform = ''; $$('.hs-snap', hs).forEach(n => n.remove()); return; }
     if (view.scrollLeft) view.scrollLeft = 0;
     const last = slides[slides.length - 1];
-    dist = Math.max(0, last.offsetLeft + last.offsetWidth + padL - view.clientWidth);
+    dist = Math.max(0, last.offsetLeft);
     hs.style.height = (innerHeight + dist) + 'px';
     top = hs.getBoundingClientRect().top + scrollY;
     $$('.hs-snap', hs).forEach(n => n.remove());
@@ -2493,7 +2494,7 @@ html.cs-lock { overflow: hidden; }
     fill.style.transform = `scaleX(${p})`;
     hs.classList.toggle('moved', p > .02);
     let a = 0;
-    panels.forEach((pn, k) => { if (pn.offsetLeft - padL - x < view.clientWidth * .45) a = k; });
+    panels.forEach((pn, k) => { if (pn.offsetLeft - x < view.clientWidth * .45) a = k; });
     setActive(a);
     const endOn = p > .985;
     panels.forEach((pn, k) => pn.classList.toggle('is-active', !endOn && k === a));
@@ -2507,13 +2508,13 @@ html.cs-lock { overflow: hidden; }
   measure();
 
   tabs.forEach((t, i) => t.addEventListener('click', () => {
-    const target = panels[i].offsetLeft - padL;
+    const target = panels[i].offsetLeft;
     if (desk.matches) (window.pageTo || (y => scrollTo({ top: y, behavior: 'smooth' })))(top + Math.min(dist, Math.max(0, target)));
     else view.scrollTo({ left: target, behavior: RM ? 'auto' : 'smooth' });
   }));
   const goSlide = (s, instant = false) => {
     const idx = Math.max(0, Math.min(slides.length - 1, s));
-    view.scrollTo({ left: slides[idx].offsetLeft - padL, behavior: (RM || instant) ? 'auto' : 'smooth' });
+    view.scrollTo({ left: slides[idx].offsetLeft, behavior: (RM || instant) ? 'auto' : 'smooth' });
   };
   const syncMode = () => {
     measure();
@@ -2598,7 +2599,7 @@ html.cs-lock { overflow: hidden; }
   });
   view.addEventListener('scroll', () => {
     if (desk.matches) return;
-    let s = 0; slides.forEach((sl, k) => { if (sl.offsetLeft - padL - view.scrollLeft < view.clientWidth * .5) s = k; });
+    let s = 0; slides.forEach((sl, k) => { if (sl.offsetLeft - view.scrollLeft < view.clientWidth * .5) s = k; });
     setPager(s);
     setActive(Math.min(panels.length - 1, s), true);
   }, { passive: true });
